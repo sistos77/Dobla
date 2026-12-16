@@ -8,25 +8,35 @@
    <!-- Icone e configurazione PWA per iPhone e Android -->
    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
    <link rel="apple-touch-icon" href="icon.png">
-   <meta name="theme-color" content="#2563eb">
+   <meta name="theme-color" content="#0a0f1a">
    <meta name="apple-mobile-web-app-capable" content="yes">
-   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+   <meta name="apple-mobile-web-app-status-bar-style" content="black">
    <meta name="apple-mobile-web-app-title" content="TrovaProdotto">
 
    <style>
        :root {
-           --primary: #2563eb;
-           --primary-dark: #1d4ed8;
-           --success: #16a34a;
+           --primary: #e4ff00;
+           --primary-dark: #f7ff8a;
+           --success: #189a48;
            --danger: #dc2626;
            --danger-hover: #b91c1c;
-           --bg: #f8fafc;
-           --card-bg: #ffffff;
-           --text: #1e293b;
-           --text-light: #64748b;
-           --border: #e2e8f0;
+           --bg: #0a0f1a;
+           --card-bg: #141e30;
+           --text: #eef4fb;
+           --text-light: #a9bcd3;
+           --border: #2a3a52;
+           --input-bg: #0d1626;
+           --surface-2: #1c2a42;
+           --badge-bg: #2b3008;
+           --link: #e4ff00;
+           --warn-bg: #3a2f10;
+           --warn-text: #fcd34d;
+           --err-bg: #3d1518;
+           --err-text: #fca5a5;
+           color-scheme: dark;
        }
        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+       html, body { overflow-x: hidden; }
        body { background-color: var(--bg); color: var(--text); padding: 16px; max-width: 800px; margin: 0 auto; }
        header { text-align: center; margin-bottom: 20px; }
        h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 4px; }
@@ -34,13 +44,46 @@
        
        .actions-bar {
            display: flex;
-           gap: 8px;
+           flex-direction: column;
+           gap: 10px;
            margin-bottom: 16px;
-           flex-wrap: wrap;
+       }
+       .actions-main {
+           display: flex;
+           gap: 12px;
+       }
+       .actions-main .btn {
+           min-height: 64px;
+           font-size: 1.05rem;
+           padding: 16px 10px;
+           border-radius: 12px;
+       }
+       .btn-menu {
+           min-height: 52px;
+           font-size: 1rem;
+           border-radius: 12px;
+       }
+       .menu-panel {
+           display: none;
+           flex-direction: column;
+           gap: 8px;
+           background: var(--card-bg);
+           border: 1px solid var(--border);
+           border-radius: 12px;
+           padding: 10px;
+           box-shadow: 0 4px 6px -1px rgba(0,0,0,0.45);
+       }
+       .menu-panel.active { display: flex; }
+       .menu-panel .btn {
+           min-height: 52px;
+           font-size: 0.98rem;
+           justify-content: flex-start;
+           padding: 12px 16px;
+           border-radius: 10px;
        }
        .btn {
            background: var(--primary);
-           color: white;
+           color: #111;
            border: none;
            padding: 10px 12px;
            border-radius: 8px;
@@ -54,16 +97,16 @@
            flex: 1;
            min-width: 120px;
        }
-       .btn-success { background: var(--success); }
-       .btn-danger { background: var(--danger); }
+       .btn-success { background: var(--success); color: white; }
+       .btn-danger { background: var(--danger); color: white; }
        .btn-danger:hover { background: var(--danger-hover); }
-       .btn-outline { background: transparent; color: var(--text-light); border: 1px solid var(--border); }
+       .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
        .form-card {
            background: var(--card-bg);
            padding: 20px;
            border-radius: 12px;
-           box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+           box-shadow: 0 4px 6px -1px rgba(0,0,0,0.45);
            margin-bottom: 20px;
            display: none;
        }
@@ -83,15 +126,15 @@
            border: 1px solid var(--border);
            border-radius: 10px;
            outline: none;
-           background-color: #fff;
+           background-color: var(--input-bg); color: var(--text);
        }
-       .form-card input:focus, .edit-panel input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+       .form-card input:focus, .edit-panel input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(228,255,0,0.35); }
 
        .search-box {
            background: var(--card-bg);
            padding: 10px 14px;
            border-radius: 12px;
-           box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+           box-shadow: 0 1px 3px rgba(0,0,0,0.4);
            margin-bottom: 16px;
            display: flex;
            align-items: center;
@@ -106,6 +149,8 @@
            outline: none;
        }
        .search-box input:focus { border-color: var(--primary); }
+       .search-box input { background-color: var(--input-bg); color: var(--text); }
+       input::placeholder { color: #7d90a9; }
        
        .clear-btn {
            position: absolute;
@@ -135,7 +180,7 @@
            border-radius: 10px;
            padding: 14px 16px;
            margin-bottom: 10px;
-           box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+           box-shadow: 0 1px 3px rgba(0,0,0,0.35);
            display: flex;
            flex-direction: column;
            gap: 10px;
@@ -156,8 +201,8 @@
        }
 
        .location-badge {
-           background: #eff6ff;
-           color: var(--primary);
+           background: var(--badge-bg);
+           color: var(--link);
            padding: 6px 10px;
            border-radius: 8px;
            text-align: right;
@@ -168,7 +213,7 @@
        .location-badge span { display: block; font-size: 0.7rem; font-weight: normal; color: var(--text-light); }
 
        .btn-icon {
-           background: #f1f5f9;
+           background: var(--surface-2);
            color: var(--text);
            border: none;
            padding: 8px 10px;
@@ -178,12 +223,12 @@
            font-weight: bold;
            transition: background 0.2s;
        }
-       .btn-icon:hover { background: #e2e8f0; }
-       .btn-icon.delete { color: var(--danger); background: #fee2e2; }
-       .btn-icon.delete:hover { background: #fecaca; }
+       .btn-icon:hover { background: #263650; }
+       .btn-icon.delete { color: var(--err-text); background: var(--err-bg); }
+       .btn-icon.delete:hover { background: #521b20; }
 
        .edit-panel {
-           background: #f8fafc;
+           background: var(--input-bg);
            padding: 12px;
            border-radius: 10px;
            border: 1px dashed var(--border);
@@ -198,20 +243,242 @@
            background: var(--card-bg);
            border-radius: 10px;
        }
+
+       /* --- Registrazione da foto --- */
+       .version-marker { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+       .foto-label { font-size: 0.85rem; font-weight: bold; color: var(--primary); margin: 12px 0 6px; }
+       .foto-label:first-child { margin-top: 0; }
+       .pick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+       .pick-btn {
+           min-width: 52px; min-height: 52px; padding: 10px 12px;
+           font-size: 1.05rem; font-weight: bold;
+           background: var(--surface-2); color: var(--text);
+           border: 2px solid var(--border); border-radius: 10px; cursor: pointer;
+           flex: 1 1 auto;
+       }
+       .pick-btn.selected { background: var(--primary); color: #111; border-color: var(--primary-dark); box-shadow: 0 0 0 2px rgba(228,255,0,0.4); }
+       .foto-status { font-size: 0.88rem; margin: 12px 0; padding: 10px 12px; border-radius: 8px; background: var(--badge-bg); color: var(--text); display: none; }
+       .foto-status.warn { background: var(--warn-bg); color: var(--warn-text); }
+       .foto-status.err { background: var(--err-bg); color: var(--err-text); }
+       .foto-preview { max-width: 100%; border-radius: 10px; margin: 10px 0; display: none; }
+       .foto-fields { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+       .foto-fields label { font-size: 0.8rem; font-weight: bold; color: var(--text-light); }
+       .foto-art { font-size: 0.8rem; color: var(--text-light); }
+       .foto-art button { background: none; border: none; color: var(--link); font-size: 0.8rem; cursor: pointer; text-decoration: underline; padding: 2px; }
+       .foto-dup { display: none; font-size: 0.88rem; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-text); }
+       .pos-hint { font-size: 0.78rem; color: var(--text-light); margin-top: 6px; }
+       .pos-block { margin-top: 4px; }
+       .pos-block input { margin-top: 8px; }
+       .foto-coda { background: var(--badge-bg); border: 2px solid var(--primary); border-radius: 12px; padding: 12px; margin-top: 16px; }
+       .foto-coda-titolo { font-size: 1.25rem; font-weight: bold; color: var(--primary); }
+       .foto-coda-info { font-size: 0.88rem; color: var(--text); margin-top: 4px; }
+       .foto-coda button { width: 100%; min-height: 52px; margin-top: 10px; font-size: 0.98rem; background: transparent; color: var(--err-text); border: 1px solid var(--danger); }
+       .foto-session { font-size: 0.85rem; color: var(--text-light); margin-top: 14px; }
+       .foto-session ul { margin: 6px 0 0 18px; }
+       .btn-big { padding: 16px 12px; font-size: 1rem; }
+       .btn-home {
+           width: 100%; min-height: 64px; margin-top: 18px;
+           font-size: 1.05rem; border-radius: 12px;
+           background: transparent; color: var(--primary);
+           border: 2px solid var(--primary);
+       }
+       /* --- Prelievo da DDT --- */
+       .ddt-preview { max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; margin: 10px 0; display: none; }
+       .prelievo-conteggio {
+           position: sticky; top: 8px; z-index: 5;
+           background: var(--badge-bg); border: 2px solid var(--primary);
+           border-radius: 12px; padding: 12px; margin: 14px 0 10px;
+           font-size: 1.15rem; font-weight: bold; color: var(--primary); text-align: center;
+       }
+       .prelievo-sezione { font-size: 0.95rem; font-weight: bold; color: var(--primary); margin: 16px 0 8px; }
+       .prelievo-sezione.warn { color: var(--warn-text); }
+       .ddt-consiglio {
+           background: var(--badge-bg); border: 1px solid var(--primary);
+           border-radius: 12px; padding: 12px; margin-top: 12px;
+           font-size: 0.92rem; line-height: 1.5; color: var(--text);
+       }
+       /* Scheda prelievo in colonna: nome a tutta larghezza in orizzontale,
+          codice sotto il nome, posizione grande sotto. Niente colonna a
+          destra che schiaccia il nome una lettera per riga. */
+       .prelievo-card {
+           display: flex; align-items: flex-start; gap: 12px; width: 100%;
+           background: var(--card-bg); color: var(--text);
+           border: 1px solid var(--border); border-left: 5px solid var(--primary);
+           border-radius: 12px; padding: 14px; margin-bottom: 10px;
+           text-align: left; cursor: pointer; min-height: 72px;
+       }
+       .prelievo-card.senza-posizione { border-left-color: var(--warn-text); }
+       .prelievo-spunta { font-size: 1.7rem; line-height: 1.1; color: var(--text-light); flex: 0 0 auto; }
+       .prelievo-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+       .prelievo-nome { font-size: 1.12rem; font-weight: bold; line-height: 1.25; overflow-wrap: break-word; }
+       .prelievo-codice { font-size: 0.9rem; color: var(--text-light); line-height: 1.35; overflow-wrap: break-word; }
+       .prelievo-pos { font-size: 1.35rem; font-weight: bold; color: var(--primary); line-height: 1.25; margin-top: 5px; overflow-wrap: break-word; }
+       .prelievo-pos span { display: block; font-size: 0.72rem; font-weight: normal; color: var(--text-light); }
+       .prelievo-pos.manca { color: var(--warn-text); font-size: 1rem; }
+       .ddt-azioni { display: flex; gap: 10px; margin-top: 16px; }
+       .ddt-azioni .btn { min-width: 0; }
+       .btn:disabled { opacity: 0.55; }
+       .prelievo-card.preso { opacity: 0.55; }
+       .prelievo-card.preso .prelievo-spunta { color: var(--primary); }
+       .prelievo-card.preso .prelievo-nome { text-decoration: line-through; }
+       .prelievo-vuoto { background: var(--warn-bg); color: var(--warn-text); border-radius: 12px; padding: 16px; margin-top: 14px; font-size: 0.98rem; line-height: 1.5; }
+       /* Prodotto Dobla nel foglio ma non in lista: inserimento al volo */
+       .ddt-inserisci-btn { width: 100%; min-height: 56px; margin: -2px 0 12px; font-size: 1rem; border-radius: 12px; }
+       .ddt-inserisci-box { background: var(--input-bg); border: 1px dashed var(--primary); border-radius: 12px; padding: 14px; margin: -2px 0 12px; }
+       .ddt-inserisci-box input { width: 100%; padding: 12px 14px; font-size: 1rem; border: 1px solid var(--border); border-radius: 10px; outline: none; background-color: var(--card-bg); color: var(--text); margin-bottom: 8px; }
+       .ddt-inserisci-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(228,255,0,0.35); }
+       #printArea { display: none; }
+       #printArea.visible { display: block; background: var(--card-bg); color: var(--text); border-radius: 12px; padding: 12px 10px; margin-top: 16px; width: 100%; max-width: 100%; overflow: hidden; }
+       #printArea.visible h1 { color: var(--text); font-size: 1.2rem; text-align: left; }
+       #printArea.visible p { color: var(--text-light); margin-bottom: 10px; }
+       .print-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+       .print-toolbar .btn { min-height: 56px; font-size: 1.05rem; }
+       .righe-vuote-box { margin-bottom: 14px; }
+       .righe-vuote-box .pick-btn { min-height: 56px; font-size: 1.05rem; }
+       .print-hint { font-size: 0.82rem; color: var(--text-light); margin: -4px 0 12px; }
+       .pdf-pronto { background: var(--badge-bg); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+       .pdf-pronto.err { background: var(--err-bg); }
+       .pdf-pronto p { color: var(--text); font-size: 0.92rem; margin-bottom: 10px; }
+       .pdf-pronto.err p { color: var(--err-text); margin-bottom: 0; }
+       .pdf-pronto .btn { width: 100%; min-height: 56px; font-size: 1.05rem; text-decoration: none; }
+       /* Ogni articolo tutto su una riga: nome, codice, scaffale, ripiano */
+       #printArea table { width: 100%; max-width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.75rem; }
+       #printArea th, #printArea td { border: 1px solid var(--border); padding: 5px 3px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+       #printArea th { background: var(--surface-2); font-size: 0.72rem; }
+       #printArea col.col-nome { width: 51%; }
+       #printArea col.col-codice { width: 17%; }
+       #printArea col.col-scaffale { width: 16%; }
+       #printArea col.col-ripiano { width: 16%; }
+       #printArea td.centro, #printArea th.centro { text-align: center; }
+       .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+       .modal-overlay.active { display: flex; }
+       .modal-box { background: var(--card-bg); color: inherit; border-radius: 16px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+       .modal-text { white-space: pre-line; font-size: 1rem; line-height: 1.45; margin-bottom: 16px; }
+       .modal-input { width: 100%; padding: 14px; font-size: 1rem; border-radius: 10px; background-color: var(--input-bg); color: var(--text); border: 1px solid var(--border); margin-bottom: 16px; box-sizing: border-box; }
+       .modal-actions { display: flex; gap: 10px; }
+       .modal-actions button { flex: 1; min-height: 52px; font-size: 1rem; }
+       /* --- Schermata PIN: copre tutta l'app finché non sblocchi --- */
+       .pin-overlay {
+           position: fixed; inset: 0; z-index: 2000;
+           background: var(--bg); color: var(--text);
+           display: none; overflow-y: auto;
+           padding: 24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+       }
+       .pin-overlay.active { display: flex; align-items: center; justify-content: center; }
+       .pin-box { width: 100%; max-width: 360px; text-align: center; margin: auto 0; }
+       .pin-icona { font-size: 2.6rem; line-height: 1; }
+       .pin-titolo { font-size: 1.6rem; color: var(--primary); margin: 10px 0 6px; }
+       .pin-sottotitolo { font-size: 0.95rem; color: var(--text-light); line-height: 1.45; }
+       .pin-pallini { display: flex; justify-content: center; gap: 20px; margin: 26px 0 8px; }
+       .pin-pallino { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--primary); }
+       .pin-pallino.pieno { background: var(--primary); }
+       .pin-errore { min-height: 1.5em; font-size: 0.95rem; color: var(--err-text); margin-bottom: 10px; line-height: 1.4; }
+       .pin-tastierino { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+       .pin-tasto {
+           min-height: 74px; font-size: 1.9rem; font-weight: bold;
+           background: var(--surface-2); color: var(--text);
+           border: 1px solid var(--border); border-radius: 16px; cursor: pointer;
+           -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+       }
+       .pin-tasto:active { background: var(--primary); color: #111; }
+       .pin-tasto.azione { font-size: 1.25rem; color: var(--primary); }
+       .pin-tasto:disabled { opacity: 0.4; }
+       @keyframes pin-scuoti {
+           0%, 100% { transform: translateX(0); }
+           20% { transform: translateX(-10px); }
+           40% { transform: translateX(10px); }
+           60% { transform: translateX(-7px); }
+           80% { transform: translateX(7px); }
+       }
+       .pin-pallini.scuoti { animation: pin-scuoti 0.4s ease; }
+       @media (prefers-reduced-motion: reduce) {
+           .pin-pallini.scuoti { animation: none; }
+       }
+       @page { size: A4 portrait; margin: 10mm; }
+       @media print {
+           body { padding: 0; max-width: none; background: #fff; }
+           body > *:not(#printArea) { display: none !important; }
+           #printArea, #printArea.visible { display: block !important; background: #fff !important; color: #000 !important; padding: 0; margin: 0; border-radius: 0; }
+           .print-toolbar, .print-hint, .pdf-pronto, .righe-vuote-box { display: none !important; }
+           #printArea h1, #printArea.visible h1 { color: #000 !important; font-size: 14pt; text-align: left; }
+           #printArea p, #printArea.visible p { color: #000 !important; font-size: 9.5pt; margin-bottom: 8px; }
+           #printArea table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.5pt; }
+           #printArea th, #printArea td { border: 1px solid #999; padding: 3px 5px; text-align: left; white-space: nowrap; overflow: hidden; }
+           #printArea th { background: #eee; font-size: 9.5pt; }
+           #printArea col.col-nome { width: 58%; }
+           #printArea col.col-codice { width: 16%; }
+           #printArea col.col-scaffale { width: 13%; }
+           #printArea col.col-ripiano { width: 13%; }
+           #printArea thead { display: table-header-group; }
+           #printArea tr { page-break-inside: avoid; }
+       }
    </style>
 </head>
 <body>
 
+   <!-- Schermata PIN: presente da subito e opaca, così i prodotti non si
+        vedono prima dello sblocco. Lo scriptino qui sotto la nasconde al
+        volo solo se questo telefono è già ricordato; il resto della
+        logica PIN è in fondo alla pagina. -->
+   <div class="pin-overlay active" id="pinOverlay" role="dialog" aria-modal="true" aria-label="Schermata PIN">
+       <div class="pin-box">
+           <div class="pin-icona" id="pinIcona">🔒</div>
+           <h2 class="pin-titolo" id="pinTitolo">PIN</h2>
+           <p class="pin-sottotitolo" id="pinSottotitolo"></p>
+           <div class="pin-pallini" id="pinPallini" aria-hidden="true">
+               <div class="pin-pallino"></div>
+               <div class="pin-pallino"></div>
+               <div class="pin-pallino"></div>
+               <div class="pin-pallino"></div>
+           </div>
+           <div class="pin-errore" id="pinErrore" role="alert"></div>
+           <div class="pin-tastierino" id="pinTastierino">
+               <button type="button" class="pin-tasto" onclick="pinTasto('1')">1</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('2')">2</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('3')">3</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('4')">4</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('5')">5</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('6')">6</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('7')">7</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('8')">8</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('9')">9</button>
+               <button type="button" class="pin-tasto azione" onclick="pinAzzera()" aria-label="Cancella tutto">C</button>
+               <button type="button" class="pin-tasto" onclick="pinTasto('0')">0</button>
+               <button type="button" class="pin-tasto azione" onclick="pinCancella()" aria-label="Cancella ultima cifra">⌫</button>
+           </div>
+       </div>
+       </div>
+   </div>
+   <script>
+       // Telefono già ricordato (PIN già inserito una volta su questo telefono):
+       // niente schermata PIN. Chiavi da tenere uguali a quelle in fondo.
+       try {
+           if (localStorage.getItem('trovaproduzioni_pin_ricordato') === '1c21e25a476e690d503f0a7e8724') {
+               document.getElementById('pinOverlay').classList.remove('active');
+           }
+       } catch (e) { /* se la memoria non è leggibile, resta la schermata PIN */ }
+   </script>
+
    <header>
        <h1>TrovaProdotto</h1>
        <p>Cerca, gestisci o modifica le posizioni dei prodotti</p>
+       <p class="version-marker">Aggiornamento 16 dicembre 2026 · foto, prelievo DDT e PIN</p>
    </header>
 
    <div class="actions-bar">
-       <button class="btn" onclick="toggleForm()">+ Nuovo Prodotto</button>
-       <button class="btn btn-outline" onclick="document.getElementById('csvInput').click()">📥 Importa CSV</button>
-       <button class="btn btn-outline" onclick="esportaCSV()">📤 Esporta CSV</button>
-       <button class="btn btn-danger" onclick="eliminaTuttiInMassa()">🗑️ Svuota Database</button>
+       <div class="actions-main">
+           <button class="btn" onclick="toggleForm()">+ Nuovo Prodotto</button>
+           <button class="btn" onclick="toggleFotoPanel()">📷 Registra da foto</button>
+       </div>
+       <button class="btn btn-outline btn-menu" id="menuBtn" aria-expanded="false" onclick="toggleMenu()">☰ Menù</button>
+       <div class="menu-panel" id="menuPanel">
+           <button class="btn btn-outline" onclick="chiudiMenu(); toggleDdtPanel()">📋 Prelievo da DDT</button>
+           <button class="btn btn-outline" onclick="chiudiMenu(); bloccaOra()">🔒 Blocca ora</button>
+           <button class="btn btn-outline" onclick="chiudiMenu(); document.getElementById('csvInput').click()">📥 Importa CSV</button>
+           <button class="btn btn-outline" onclick="chiudiMenu(); esportaCSV()">📤 Esporta CSV</button>
+           <button class="btn btn-outline" onclick="chiudiMenu(); listaStampabile()">🖨️ Lista stampabile</button>
+           <button class="btn btn-danger" onclick="chiudiMenu(); eliminaTuttiInMassa()">🗑️ Svuota Database</button>
+       </div>
        <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="importCSV(event)">
    </div>
 
@@ -220,11 +487,21 @@
        <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">Inserisci Nuovo Prodotto</h3>
        <form onsubmit="salvaProdotto(event)">
            <div class="form-grid">
-               <input type="text" id="nome" placeholder="Nome Prodotto (Col. A)" class="full-width" required>
-               <input type="text" id="codice" placeholder="Codice Produttore (Col. B)">
-               <input type="text" id="scaffale" placeholder="Scaffale (Col. C)">
-               <input type="text" id="ripiano" placeholder="Ripiano (Col. D)">
+               <input type="text" id="nome" placeholder="Nome Prodotto (Col. A)" class="full-width" required oninput="controllaDuplicatoManuale()">
+               <input type="text" id="codice" placeholder="Codice Produttore (Col. B)" class="full-width" oninput="controllaDuplicatoManuale()">
+               <div class="full-width pos-block">
+                   <div class="foto-label">Scaffale</div>
+                   <div class="pick-row" id="manualeScaffaleRow" data-target="scaffale"></div>
+                   <input type="text" id="scaffale" placeholder="Scaffale diverso? Scrivilo qui (vuoto = senza posizione)" oninput="sincronizzaTasti(this)">
+               </div>
+               <div class="full-width pos-block">
+                   <div class="foto-label">Ripiano</div>
+                   <div class="pick-row" id="manualeRipianoRow" data-target="ripiano"></div>
+                   <input type="text" id="ripiano" placeholder="Ripiano diverso? Scrivilo qui (es. 9, alto, terra)" oninput="sincronizzaTasti(this)">
+                   <p class="pos-hint">Tocca un tasto per scegliere; toccalo di nuovo per lasciare vuoto.</p>
+               </div>
            </div>
+           <div class="foto-dup" id="manualeDup" style="margin: 0 0 12px;"></div>
            <div style="display: flex; gap: 10px; margin-top: 8px;">
                <button type="submit" class="btn btn-success" style="padding: 12px; font-size: 0.95rem;">Salva Prodotto</button>
                <button type="button" class="btn btn-outline" style="padding: 12px; font-size: 0.95rem;" onclick="toggleForm()">Annulla</button>
@@ -232,8 +509,78 @@
        </form>
    </div>
 
+
+   <!-- Registrazione veloce da foto -->
+   <div class="form-card" id="fotoPanel">
+       <h3 style="margin-bottom: 6px; font-size: 1.15rem; color: var(--primary);">📷 Registra da foto</h3>
+       <p style="font-size: 0.85rem;">1) Tocca scaffale e ripiano &nbsp; 2) Fotografa la scatola, oppure dalla galleria scegli anche più foto insieme &nbsp; 3) Controlla nome e codice e salva (o scarta): se hai scelto più foto, passi da solo alla successiva, sullo stesso scaffale e ripiano. Quando hai finito con le foto, tocca «🏠 Torna alla pagina principale» in fondo al pannello.</p>
+
+       <div class="foto-label">Scaffale</div>
+       <div class="pick-row" id="scaffaleRow"></div>
+
+       <div class="foto-label">Ripiano</div>
+       <div class="pick-row" id="ripianoRow"></div>
+       <div style="margin-top: 8px;">
+           <input type="text" id="ripianoLibero" placeholder="Ripiano diverso? Scrivilo qui (es. 9, alto, terra)">
+       </div>
+
+       <div style="display: flex; gap: 10px; margin-top: 16px;" id="fotoSceltaRow">
+           <button type="button" class="btn btn-big" onclick="document.getElementById('fotoCamera').click()">📷 Scatta foto</button>
+           <button type="button" class="btn btn-outline btn-big" onclick="document.getElementById('fotoGalleria').click()">🖼️ Galleria (più foto)</button>
+       </div>
+       <input type="file" id="fotoCamera" accept="image/*" capture="environment" style="display:none" onchange="fotoScelta(event)">
+       <input type="file" id="fotoGalleria" accept="image/*" multiple style="display:none" onchange="fotoScelta(event)">
+
+       <div class="foto-coda" id="fotoCodaBox" style="display:none;">
+           <div class="foto-coda-titolo" id="fotoCodaTitolo"></div>
+           <div class="foto-coda-info" id="fotoCodaInfo"></div>
+           <button type="button" class="btn" id="fotoCodaAnnulla" onclick="annullaCodaFoto()">✖ Annulla le foto rimaste in coda</button>
+       </div>
+
+       <div class="foto-status" id="fotoStatus"></div>
+       <img class="foto-preview" id="fotoPreview" alt="Foto etichetta">
+
+       <div class="foto-fields" id="fotoFields" style="display:none;">
+           <label for="fotoNome">Nome articolo</label>
+           <input type="text" id="fotoNome" placeholder="Nome articolo" oninput="controllaDuplicatoFoto()">
+           <label for="fotoCodice">Codice (COD. a 5 cifre)</label>
+           <input type="text" id="fotoCodice" placeholder="Es. 78429" inputmode="numeric" oninput="controllaDuplicatoFoto()">
+           <div class="foto-art" id="fotoArt"></div>
+           <div class="foto-dup" id="fotoDup"></div>
+           <div style="display: flex; gap: 10px; margin-top: 6px;">
+               <button type="button" class="btn btn-success btn-big" id="fotoSalvaBtn" style="min-width:0;" onclick="salvaDaFoto()">💾 Salva</button>
+               <button type="button" class="btn btn-outline btn-big" id="fotoScartaBtn" style="min-width:0;" onclick="scartaFoto()">Scarta</button>
+               <button type="button" class="btn btn-outline btn-big" id="fotoNuovaBtn" style="min-width:0;" onclick="nuovaFoto()">Nuova foto</button>
+           </div>
+       </div>
+
+       <div class="foto-session" id="fotoSession"></div>
+
+       <button type="button" class="btn btn-home" onclick="tornaPaginaPrincipale()">🏠 Torna alla pagina principale</button>
+   </div>
+
+   <!-- Prelievo da foto DDT: legge il foglio e mostra le posizioni -->
+   <div class="form-card" id="ddtPanel">
+       <h3 style="margin-bottom: 6px; font-size: 1.15rem; color: var(--primary);">📋 Prelievo da DDT</h3>
+       <p style="font-size: 0.85rem;">Fotografa il foglio DDT/ordine: l'app cerca i prodotti Dobla della tua lista e ti mostra le posizioni di tutti in ordine di scaffale, così fai il giro senza cercarli a mano uno a uno. Tocca ogni prodotto quando lo hai preso.</p>
+       <div class="ddt-consiglio">💡 <strong>Per leggere meglio:</strong> inquadra solo le righe dei prodotti, foglio dritto e che riempia lo schermo, con buona luce e senza ombre. Puoi anche fare due foto ravvicinate dello stesso foglio, metà sopra e metà sotto: con «Aggiungi foto» i prodotti si uniscono nella stessa lista, senza doppioni e senza perdere quelli già segnati come presi.</div>
+
+       <div style="display: flex; gap: 10px; margin-top: 16px;">
+           <button type="button" class="btn btn-big" id="ddtBtnCamera" onclick="document.getElementById('ddtCamera').click()">📷 Scatta foto DDT</button>
+           <button type="button" class="btn btn-outline btn-big" id="ddtBtnGalleria" onclick="document.getElementById('ddtGalleria').click()">🖼️ Galleria</button>
+       </div>
+       <input type="file" id="ddtCamera" accept="image/*" capture="environment" style="display:none" onchange="ddtFotoScelta(event)">
+       <input type="file" id="ddtGalleria" accept="image/*" style="display:none" onchange="ddtFotoScelta(event)">
+
+       <div class="foto-status" id="ddtStatus"></div>
+       <img class="ddt-preview" id="ddtPreview" alt="Foto del foglio DDT">
+       <div id="ddtRisultati"></div>
+
+       <button type="button" class="btn btn-home" onclick="tornaPaginaPrincipale()">🏠 Torna alla pagina principale</button>
+   </div>
+
    <div class="search-box">
-       <input type="text" id="searchInput" placeholder="Cerca per nome o codice produttore..." autofocus>
+       <input type="text" id="searchInput" placeholder="Cerca per nome o codice produttore...">
        <button id="clearSearch" class="clear-btn" onclick="cancellaRicerca()" title="Cancella testo">✖</button>
    </div>
 
@@ -242,6 +589,18 @@
    </div>
 
    <div id="productList"></div>
+   <div id="printArea"></div>
+
+   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+       <div class="modal-box">
+           <div class="modal-text" id="modalText"></div>
+           <input class="modal-input" id="modalInput" type="text" style="display:none;">
+           <div class="modal-actions">
+               <button type="button" class="btn btn-outline" id="modalCancel">Annulla</button>
+               <button type="button" class="btn btn-primary" id="modalOk">OK</button>
+           </div>
+       </div>
+   </div>
 
    <script>
        // CHIAVE AGGIORNATA PER PULIRE LA MEMORIA CACHE DI SAFARI/IOS
@@ -266,13 +625,84 @@
            localStorage.setItem(STORAGE_KEY, JSON.stringify(prodotti));
        }
 
+       // Ripulisce i nomi già salvati con il simbolo � (apostrofi e trattini
+       // persi in un import con codifica sbagliata), così non restano a schermo.
+       if (!Array.isArray(prodotti)) prodotti = [];
+       let nomiRipuliti = false;
+       prodotti.forEach(p => {
+           ['nome', 'codice', 'scaffale', 'ripiano'].forEach(k => {
+               if (typeof p[k] === 'string') {
+                   const pulito = pulisciSimboliRotti(p[k]);
+                   if (pulito !== p[k]) { p[k] = pulito; nomiRipuliti = true; }
+               }
+           });
+       });
+       if (nomiRipuliti) {
+           try { salvaStorage(); } catch (e) { /* resta ripulito almeno a schermo */ }
+       }
+
+       function escapeHtml(t) {
+           return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+       }
+
+       // Apostrofi e trattini "tipografici" diventano quelli normali (si cercano
+       // e si stampano meglio); il simbolo � diventa apostrofo tra due lettere
+       // (DELL�ARTICOLO -> DELL'ARTICOLO) e trattino negli altri casi
+       // (CURLS DARK� 1.5KG -> CURLS DARK - 1.5KG).
+       function pulisciSimboliRotti(t) {
+           return String(t ?? '')
+               .replace(/\uFEFF/g, '')
+               .replace(/[‘’‚‛]/g, "'")
+               .replace(/[“”]/g, '"')
+               .replace(/\s*[–—]\s*/g, ' - ')
+               .replace(/([A-Za-zÀ-ÖØ-öø-ÿ])�+(?=[A-Za-zÀ-ÖØ-öø-ÿ])/g, "$1'")
+               .replace(/\s*�+\s*/g, ' - ')
+               .replace(/^\s*-\s+/, '')
+               .replace(/\s+-\s*$/, '')
+               .replace(/\s{2,}/g, ' ')
+               .trim();
+       }
+
+       // Il CSV può non essere UTF-8 (es. esportato da Excel in windows-1252):
+       // si prova prima UTF-8 rigoroso, se fallisce si ripiega su windows-1252,
+       // così apostrofi e caratteri speciali restano quelli veri e non �.
+       function decodificaTestoCSV(buffer) {
+           let testo;
+           try {
+               testo = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+           } catch (e) {
+               testo = new TextDecoder('windows-1252').decode(buffer);
+           }
+           return testo.replace(/^\uFEFF/, '');
+       }
+
+       // Avvisi e conferme dentro la pagina (stessi testi di prima)
+       function mostraModal(testo, conAnnulla, conInput) {
+           return new Promise(resolve => {
+               const overlay = document.getElementById('modalOverlay');
+               const input = document.getElementById('modalInput');
+               document.getElementById('modalText').textContent = testo;
+               input.style.display = conInput ? 'block' : 'none';
+               input.value = '';
+               document.getElementById('modalCancel').style.display = conAnnulla ? 'block' : 'none';
+               overlay.classList.add('active');
+               if (conInput) input.focus();
+               const chiudi = (valore) => { overlay.classList.remove('active'); resolve(valore); };
+               document.getElementById('modalOk').onclick = () => chiudi(conInput ? input.value : true);
+               document.getElementById('modalCancel').onclick = () => chiudi(conInput ? null : false);
+           });
+       }
+       function avviso(testo) { return mostraModal(testo, false, false); }
+       function conferma(testo) { return mostraModal(testo, true, false); }
+       function chiediTesto(testo) { return mostraModal(testo, true, true); }
+
        function parseCSVText(text) {
            const lines = text.split(/\r\n|\n/);
            let parsed = [];
            lines.forEach((line, index) => {
                if (!line.trim()) return;
                const separator = line.includes(';') ? ';' : ',';
-               const cols = line.split(separator).map(c => c.replace(/^["']|["']$/g, '').trim());
+               const cols = line.split(separator).map(c => pulisciSimboliRotti(c.replace(/^["']|["']$/g, '').trim()));
 
                if (index === 0 && (cols[0].toLowerCase().includes('nome') || cols[0].toLowerCase().includes('descrizione') || cols[0].toLowerCase().includes('prodotto'))) {
                    return;
@@ -292,24 +722,66 @@
            return parsed;
        }
 
+       function toggleMenu() {
+           const panel = document.getElementById('menuPanel');
+           const aperto = panel.classList.toggle('active');
+           document.getElementById('menuBtn').setAttribute('aria-expanded', aperto ? 'true' : 'false');
+       }
+
+       function chiudiMenu() {
+           document.getElementById('menuPanel').classList.remove('active');
+           document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+       }
+
        function toggleForm() {
            const form = document.getElementById('addForm');
            form.classList.toggle('active');
+           // I tasti scaffale/ripiano riflettono sempre i campi
+           sincronizzaTasti(document.getElementById('scaffale'));
+           sincronizzaTasti(document.getElementById('ripiano'));
+       }
+
+       // Pagina principale = pulsanti in alto e lista prodotti: chiude il
+       // form manuale e il pannello foto e riporta in cima alla pagina.
+       // Usata dopo il salvataggio manuale e dal pulsante nel pannello foto
+       // (da foto invece si resta sul ripiano per le foto successive).
+       function tornaPaginaPrincipale() {
+           document.getElementById('addForm').classList.remove('active');
+           document.getElementById('fotoPanel').classList.remove('active');
+           document.getElementById('ddtPanel').classList.remove('active');
+           chiudiMenu();
+           sincronizzaTasti(document.getElementById('scaffale'));
+           sincronizzaTasti(document.getElementById('ripiano'));
+           window.scrollTo(0, 0);
        }
 
        function toggleEditPanel(id) {
            const panel = document.getElementById(`edit-panel-${id}`);
-           if (panel) panel.classList.toggle('active');
+           if (!panel) return;
+           if (!panel.classList.contains('active')) {
+               // I tasti si costruiscono solo quando apri la modifica di quel
+               // prodotto (con centinaia di schede la lista resta leggera),
+               // con il valore attuale già selezionato.
+               [['scaffale', SCAFFALI], ['ripiano', RIPIANI]].forEach(([campo, valori]) => {
+                   const row = document.getElementById(`edit-${campo}-row-${id}`);
+                   const input = document.getElementById(`edit-${campo}-${id}`);
+                   if (row && input) {
+                       if (!row.innerHTML) row.innerHTML = htmlTastiPosizione(valori, input.value);
+                       else sincronizzaTasti(input);
+                   }
+               });
+           }
+           panel.classList.toggle('active');
        }
 
-       function salvaModificaProdotto(id) {
+       async function salvaModificaProdotto(id) {
            const nuovoNome = document.getElementById(`edit-nome-${id}`).value.trim().toUpperCase();
            const nuovoCodice = document.getElementById(`edit-codice-${id}`).value.trim();
            const nuovoScaffale = document.getElementById(`edit-scaffale-${id}`).value.trim();
            const nuovoRipiano = document.getElementById(`edit-ripiano-${id}`).value.trim();
 
            if (!nuovoNome) {
-               alert('Il nome del prodotto non può essere vuoto.');
+               await avviso('Il nome del prodotto non può essere vuoto.');
                return;
            }
 
@@ -324,34 +796,72 @@
            }
        }
 
-       function salvaProdotto(e) {
+       // Avviso in tempo reale nel form manuale, come nel flusso foto:
+       // se il prodotto è già in lista lo dice subito, prima di salvare.
+       function controllaDuplicatoManuale() {
+           const nome = document.getElementById('nome').value.trim().toUpperCase();
+           const codice = document.getElementById('codice').value.trim();
+           const dupEl = document.getElementById('manualeDup');
+           const esistente = (nome || codice) ? trovaEsistente(nome, codice) : null;
+           if (esistente) {
+               dupEl.textContent = `⚠️ Già in lista: ${esistente.nome} (codice ${esistente.codice || '-'}) ${descrizionePosizione(esistente)}. Con Salva aggiorni quello esistente, senza crearne uno doppio.`;
+               dupEl.style.display = 'block';
+           } else {
+               dupEl.style.display = 'none';
+           }
+           return esistente;
+       }
+
+       async function salvaProdotto(e) {
            e.preventDefault();
-           const nomeInserito = document.getElementById('nome').value.trim().toUpperCase();
-           
-           const nuovo = {
-               id: Date.now(),
-               nome: nomeInserito,
+           const dati = {
+               nome: document.getElementById('nome').value.trim().toUpperCase(),
                codice: document.getElementById('codice').value.trim(),
                scaffale: document.getElementById('scaffale').value.trim(),
-               ripiano: document.getElementById('ripiano').value.trim(),
-               manuale: true
+               ripiano: document.getElementById('ripiano').value.trim()
            };
-           
-           prodotti.push(nuovo);
+
+           // Niente doppioni: se codice o nome sono già in lista (anche se
+           // l'esistente è senza scaffale/ripiano) si aggiorna quello.
+           const esistente = trovaEsistente(dati.nome, dati.codice);
+           if (esistente) {
+               const ok = await conferma(`"${esistente.nome}" è già in lista (${descrizionePosizione(esistente)}).\n\nOK = aggiorna il prodotto esistente: ${dettaglioAggiornamento(esistente, dati, false)}, senza crearne uno doppio\nAnnulla = non salvare`);
+               if (!ok) return;
+               aggiornaEsistente(esistente, dati, false);
+               salvaStorage();
+               renderProducts(searchInput.value);
+               e.target.reset();
+               document.getElementById('manualeDup').style.display = 'none';
+               tornaPaginaPrincipale();
+               await avviso(`✅ Prodotto già in lista: aggiornata la posizione di "${esistente.nome}" (${descrizionePosizione(esistente)}). Nessun doppione creato.`);
+               return;
+           }
+
+           prodotti.push({
+               id: Date.now(),
+               nome: dati.nome,
+               codice: dati.codice,
+               scaffale: dati.scaffale,
+               ripiano: dati.ripiano,
+               manuale: true
+           });
            salvaStorage();
            renderProducts(searchInput.value);
            e.target.reset();
-           toggleForm();
+           document.getElementById('manualeDup').style.display = 'none';
+           tornaPaginaPrincipale();
+           await avviso(`✅ Prodotto salvato: "${dati.nome}" (${descrizionePosizione(dati)}).`);
        }
 
        function esportaCSV() {
            if (prodotti.length === 0) {
-               alert("Nessun prodotto presente da esportare!");
+               avviso("Nessun prodotto presente da esportare!");
                return;
            }
 
            let csvContent = "data:text/csv;charset=utf-8,DESCRIZIONE,CODICE,SCAFFALE,RIPIANO\n";
-           prodotti.forEach(p => {
+           const ordinati = [...prodotti].sort((a, b) => a.nome.localeCompare(b.nome, 'it', { numeric: true, sensitivity: 'base' }));
+           ordinati.forEach(p => {
                const nomeEscaped = `"${p.nome.replace(/"/g, '""')}"`;
                const codiceEscaped = `"${(p.codice || '').replace(/"/g, '""')}"`;
                const scaffaleEscaped = `"${(p.scaffale || '').replace(/"/g, '""')}"`;
@@ -368,11 +878,13 @@
            document.body.removeChild(link);
        }
 
-       function eliminaProdotto(id, nomeProdotto) {
-           const primaConferma = confirm(`Sei sicuro di voler eliminare il prodotto:\n"${nomeProdotto}"?`);
+       async function eliminaProdotto(id) {
+           const prodElim = prodotti.find(p => p.id === id);
+           const nomeProdotto = prodElim ? prodElim.nome : '';
+           const primaConferma = await conferma(`Sei sicuro di voler eliminare il prodotto:\n"${nomeProdotto}"?`);
            if (!primaConferma) return;
 
-           const secondaConferma = confirm(`⚠️ ATTENZIONE: Questa operazione è irreversibile.\nVuoi davvero procedere?`);
+           const secondaConferma = await conferma(`⚠️ ATTENZIONE: Questa operazione è irreversibile.\nVuoi davvero procedere?`);
            if (!secondaConferma) return;
 
            prodotti = prodotti.filter(p => p.id !== id);
@@ -380,52 +892,63 @@
            renderProducts(searchInput.value);
        }
 
-       function eliminaTuttiInMassa() {
+       async function eliminaTuttiInMassa() {
            if (prodotti.length === 0) {
-               alert("Il database è già vuoto!");
+               await avviso("Il database è già vuoto!");
                return;
            }
 
-           const c1 = confirm(`⚠️ PRIMA CONFERMA:\nSei sicuro di voler CANCELLARE TUTTI i ${prodotti.length} prodotti?`);
+           const c1 = await conferma(`⚠️ PRIMA CONFERMA:\nSei sicuro di voler CANCELLARE TUTTI i ${prodotti.length} prodotti?`);
            if (!c1) return;
 
-           const c2 = confirm(`⚠️ SECONDA CONFERMA:\nStiamo per scaricare un BACKUP AUTOMATICO in CSV per sicurezza prima di eliminare.\nVuoi continuare?`);
+           const c2 = await conferma(`⚠️ SECONDA CONFERMA:\nStiamo per scaricare un BACKUP AUTOMATICO in CSV per sicurezza prima di eliminare.\nVuoi continuare?`);
            if (!c2) return;
 
-           const testo = prompt(`⚠️ TERZA E ULTIMA CONFERMA:\nPer confermare la cancellazione totale, scrivi la parola ELIMINA in maiuscolo:`);
+           const testo = await chiediTesto(`⚠️ TERZA E ULTIMA CONFERMA:\nPer confermare la cancellazione totale, scrivi la parola ELIMINA in maiuscolo:`);
            if (testo === "ELIMINA") {
                esportaCSV();
                prodotti = [];
                salvaStorage();
                renderProducts();
-               alert("🗑️ Backup scaricato e prodotti eliminati con successo.");
+               await avviso("🗑️ Backup scaricato e prodotti eliminati con successo.");
            } else {
-               alert("Operazione annullata: la parola di conferma non è corretta.");
+               await avviso("Operazione annullata: la parola di conferma non è corretta.");
            }
        }
 
        function importCSV(e) {
            const file = e.target.files[0];
+           e.target.value = ''; // così lo stesso file si può reimportare
            if (!file) return;
 
            const reader = new FileReader();
-           reader.onload = function(evt) {
-               const nuoviDalFile = parseCSVText(evt.target.result);
+           reader.onload = async function(evt) {
+               const nuoviDalFile = parseCSVText(decodificaTestoCSV(evt.target.result));
                let aggiuntiCount = 0;
                let aggiornatiCount = 0;
 
                nuoviDalFile.forEach(nuovoItem => {
-                   const esistente = prodotti.find(p => 
-                       p.nome.toUpperCase() === nuovoItem.nome.toUpperCase() || 
-                       (nuovoItem.codice && p.codice === nuovoItem.codice)
+                   const perCodice = nuovoItem.codice
+                       ? prodotti.find(p => p.codice && p.codice === nuovoItem.codice)
+                       : null;
+                   const esistente = perCodice || prodotti.find(p =>
+                       p.nome.toUpperCase() === nuovoItem.nome.toUpperCase()
                    );
 
                    if (esistente) {
+                       let cambiato = false;
+                       // Stesso codice: il nome si aggiorna con quello corretto
+                       // del file (via eventuali �), senza creare duplicati.
+                       if (perCodice && nuovoItem.nome && esistente.nome !== nuovoItem.nome) {
+                           esistente.nome = nuovoItem.nome;
+                           cambiato = true;
+                       }
                        if (!esistente.scaffale && nuovoItem.scaffale) {
                            esistente.scaffale = nuovoItem.scaffale;
                            esistente.ripiano = nuovoItem.ripiano;
-                           aggiornatiCount++;
+                           cambiato = true;
                        }
+                       if (cambiato) aggiornatiCount++;
                    } else {
                        prodotti.push(nuovoItem);
                        aggiuntiCount++;
@@ -434,9 +957,9 @@
 
                salvaStorage();
                renderProducts(searchInput.value);
-               alert(`📥 Importazione completata!\n- Nuovi prodotti aggiunti: ${aggiuntiCount}\n- Prodotti aggiornati: ${aggiornatiCount}\n- I tuoi prodotti personalizzati sono stati mantenuti intatti.`);
+               await avviso(`📥 Importazione completata!\n- Nuovi prodotti aggiunti: ${aggiuntiCount}\n- Prodotti aggiornati: ${aggiornatiCount}\n- I tuoi prodotti personalizzati sono stati mantenuti intatti.`);
            };
-           reader.readAsText(file);
+           reader.readAsArrayBuffer(file);
        }
 
        function cancellaRicerca() {
@@ -463,47 +986,2111 @@
            countText.innerText = `Trovati ${filtered.length} di ${prodotti.length} prodotti`;
 
            if (filtered.length === 0) {
-               productList.innerHTML = `<div class="no-results">Nessun prodotto trovato. Clicca su "📥 Importa CSV" per caricare il tuo listino pulito!</div>`;
+               productList.innerHTML = `<div class="no-results">Nessun prodotto trovato. Apri "☰ Menù" e clicca su "📥 Importa CSV" per caricare il tuo listino pulito!</div>`;
                return;
            }
 
-           productList.innerHTML = filtered.map(p => `
+           productList.innerHTML = filtered.map(p => { const pid = Number(p.id) || 0; return `
                <div class="product-card">
                    <div class="product-header">
                        <div class="product-info">
-                           <h3>${p.nome}</h3>
-                           <p>Codice Produttore: <strong>${p.codice || '-'}</strong></p>
+                           <h3>${escapeHtml(p.nome)}</h3>
+                           <p>Codice Produttore: <strong>${escapeHtml(p.codice || '-')}</strong></p>
                        </div>
                        <div class="card-right">
                            <div class="location-badge">
                                <span>Posizione</span>
-                               ${p.scaffale || '-'} - ${p.ripiano || '-'}
+                               ${escapeHtml(p.scaffale || '-')} - ${escapeHtml(p.ripiano || '-')}
                            </div>
-                           <button class="btn-icon" onclick="toggleEditPanel(${p.id})" title="Modifica Prodotto e Posizione">✏️</button>
-                           <button class="btn-icon delete" onclick="eliminaProdotto(${p.id}, '${p.nome.replace(/'/g, "\\'")}')" title="Elimina singolo prodotto">🗑️</button>
+                           <button class="btn-icon" onclick="toggleEditPanel(${pid})" title="Modifica Prodotto e Posizione">✏️</button>
+                           <button class="btn-icon delete" onclick="eliminaProdotto(${pid})" title="Elimina singolo prodotto">🗑️</button>
                        </div>
                    </div>
-                   <div class="edit-panel" id="edit-panel-${p.id}">
+                   <div class="edit-panel" id="edit-panel-${pid}">
                        <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; color: var(--primary);">Modifica Prodotto:</div>
                        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
-                           <input type="text" id="edit-nome-${p.id}" value="${p.nome}" placeholder="Nome Prodotto">
-                           <input type="text" id="edit-codice-${p.id}" value="${p.codice}" placeholder="Codice Produttore">
-                           <div style="display: flex; gap: 8px;">
-                               <input type="text" id="edit-scaffale-${p.id}" value="${p.scaffale}" placeholder="Scaffale">
-                               <input type="text" id="edit-ripiano-${p.id}" value="${p.ripiano}" placeholder="Ripiano">
+                           <input type="text" id="edit-nome-${pid}" value="${escapeHtml(p.nome)}" placeholder="Nome Prodotto">
+                           <input type="text" id="edit-codice-${pid}" value="${escapeHtml(p.codice)}" placeholder="Codice Produttore">
+                           <div class="pos-block">
+                               <div class="foto-label">Scaffale</div>
+                               <div class="pick-row" id="edit-scaffale-row-${pid}" data-target="edit-scaffale-${pid}"></div>
+                               <input type="text" id="edit-scaffale-${pid}" value="${escapeHtml(p.scaffale)}" placeholder="Scaffale diverso? Scrivilo qui (vuoto = senza posizione)" oninput="sincronizzaTasti(this)">
+                           </div>
+                           <div class="pos-block">
+                               <div class="foto-label">Ripiano</div>
+                               <div class="pick-row" id="edit-ripiano-row-${pid}" data-target="edit-ripiano-${pid}"></div>
+                               <input type="text" id="edit-ripiano-${pid}" value="${escapeHtml(p.ripiano)}" placeholder="Ripiano diverso? Scrivilo qui (es. 9, alto, terra)" oninput="sincronizzaTasti(this)">
+                               <p class="pos-hint">Tocca un tasto per scegliere; toccalo di nuovo per lasciare vuoto.</p>
                            </div>
                        </div>
                        <div style="display: flex; gap: 6px;">
-                           <button class="btn btn-success" style="padding: 8px 12px; font-size: 0.85rem;" onclick="salvaModificaProdotto(${p.id})">Conferma Modifiche</button>
-                           <button class="btn btn-outline" style="padding: 8px 12px; font-size: 0.85rem;" onclick="toggleEditPanel(${p.id})">Annulla-</button>
+                           <button class="btn btn-success" style="padding: 8px 12px; font-size: 0.85rem;" onclick="salvaModificaProdotto(${pid})">Conferma Modifiche</button>
+                           <button class="btn btn-outline" style="padding: 8px 12px; font-size: 0.85rem;" onclick="toggleEditPanel(${pid})">Annulla-</button>
                        </div>
                    </div>
                </div>
-           `).join('');
+           `; }).join('');
        }
+
+
+       // ===== Registrazione da foto + lista stampabile =====
+       let fotoScaffale = '';
+       let fotoRipiano = '';
+       let fotoArtLetto = '';
+       let fotoSessioneCount = 0;
+       let fotoUltimiSalvati = [];
+       let tesseractPromise = null;
+       // Coda foto dalla galleria: più foto scelte insieme vengono lette
+       // una dopo l'altra sullo stesso scaffale/ripiano; Salva o Scarta
+       // passa da solo alla successiva. La fotocamera resta una alla volta.
+       let fotoCoda = [];           // foto ancora da leggere
+       let fotoCodaAttiva = false;
+       let fotoCodaTotale = 0;
+       let fotoCodaIndice = 0;      // numero della foto in corso (1-based)
+       let fotoCodaSalvate = 0;     // nuove salvate
+       let fotoCodaAggiornate = 0;  // già in lista, posizione aggiornata
+       let fotoCodaScartate = 0;
+       let fotoCodaAnnullate = 0;   // rimaste in coda e annullate
+       let fotoInLettura = false;
+       let fotoSalvataggioInCorso = false;
+
+       // Tasti scaffale/ripiano: stessi valori ovunque (foto, inserimento
+       // manuale, modifica di un prodotto già inserito).
+       const SCAFFALI = ['-1','0','1','2','3','4','5','6'];
+       const RIPIANI = ['1','2','3','4','5','6','7','8'];
+
+       // Tasti legati a un campo di testo (manuale e modifica): toccare un
+       // tasto scrive il valore nel campo, toccarlo di nuovo lo lascia vuoto
+       // (prodotto senza posizione); scrivere a mano nel campo aggiorna i
+       // tasti, e un valore diverso dai tasti (es. ripiano "alto") resta nel
+       // campo senza nessun tasto selezionato.
+       function htmlTastiPosizione(valori, valoreAttuale) {
+           const attuale = String(valoreAttuale || '').trim();
+           return valori.map(v =>
+               `<button type="button" class="pick-btn${attuale === v ? ' selected' : ''}" data-value="${v}" aria-pressed="${attuale === v ? 'true' : 'false'}" onclick="scegliPosizione(this)">${v}</button>`).join('');
+       }
+
+       function sincronizzaTasti(input) {
+           if (!input) return;
+           document.querySelectorAll(`.pick-row[data-target="${input.id}"] .pick-btn`).forEach(b => {
+               const scelto = b.dataset.value === input.value.trim();
+               b.classList.toggle('selected', scelto);
+               b.setAttribute('aria-pressed', scelto ? 'true' : 'false');
+           });
+       }
+
+       function scegliPosizione(btn) {
+           const input = document.getElementById(btn.parentElement.dataset.target);
+           if (!input) return;
+           input.value = btn.classList.contains('selected') ? '' : btn.dataset.value;
+           sincronizzaTasti(input);
+       }
+
+       function costruisciTastiManuali() {
+           document.getElementById('manualeScaffaleRow').innerHTML = htmlTastiPosizione(SCAFFALI, '');
+           document.getElementById('manualeRipianoRow').innerHTML = htmlTastiPosizione(RIPIANI, '');
+       }
+
+       function costruisciPulsantiFoto() {
+           document.getElementById('scaffaleRow').innerHTML = SCAFFALI.map(v =>
+               `<button type="button" class="pick-btn" data-scaffale="${v}" onclick="scegliScaffale('${v}')">${v}</button>`).join('');
+           document.getElementById('ripianoRow').innerHTML = RIPIANI.map(v =>
+               `<button type="button" class="pick-btn" data-ripiano="${v}" onclick="scegliRipiano('${v}')">${v}</button>`).join('');
+           document.getElementById('ripianoLibero').addEventListener('input', (e) => {
+               const v = e.target.value.trim();
+               if (v) {
+                   fotoRipiano = v;
+                   document.querySelectorAll('#ripianoRow .pick-btn').forEach(b => b.classList.remove('selected'));
+               }
+           });
+       }
+
+       function toggleFotoPanel() {
+           document.getElementById('fotoPanel').classList.toggle('active');
+       }
+
+       function scegliScaffale(v) {
+           fotoScaffale = v;
+           document.querySelectorAll('#scaffaleRow .pick-btn').forEach(b =>
+               b.classList.toggle('selected', b.dataset.scaffale === v));
+       }
+
+       function scegliRipiano(v) {
+           fotoRipiano = v;
+           document.getElementById('ripianoLibero').value = '';
+           document.querySelectorAll('#ripianoRow .pick-btn').forEach(b =>
+               b.classList.toggle('selected', b.dataset.ripiano === v));
+       }
+
+       function fotoStatus(msg, tipo) {
+           const el = document.getElementById('fotoStatus');
+           el.textContent = msg;
+           el.className = 'foto-status' + (tipo ? ' ' + tipo : '');
+           el.style.display = msg ? 'block' : 'none';
+       }
+
+       function caricaTesseract() {
+           if (typeof Tesseract !== 'undefined') return Promise.resolve();
+           if (tesseractPromise) return tesseractPromise;
+           tesseractPromise = new Promise((resolve, reject) => {
+               const sc = document.createElement('script');
+               sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+               sc.onload = () => resolve();
+               sc.onerror = () => { tesseractPromise = null; reject(new Error('offline')); };
+               document.head.appendChild(sc);
+               setTimeout(() => { if (typeof Tesseract === 'undefined') { tesseractPromise = null; reject(new Error('timeout')); } }, 20000);
+           });
+           return tesseractPromise;
+       }
+
+       function ridimensionaFoto(file) {
+           return new Promise((resolve, reject) => {
+               const img = new Image();
+               const url = URL.createObjectURL(file);
+               img.onload = () => {
+                   const MAX = 1600;
+                   const scala = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+                   const canvas = document.createElement('canvas');
+                   canvas.width = Math.round(img.naturalWidth * scala);
+                   canvas.height = Math.round(img.naturalHeight * scala);
+                   const ctx = canvas.getContext('2d');
+                   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                   // Contrasto leggero per aiutare la lettura dell'etichetta
+                   try {
+                       const dati = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                       const d = dati.data;
+                       for (let i = 0; i < d.length; i += 4) {
+                           const g = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+                           const v = Math.max(0, Math.min(255, (g - 128) * 1.25 + 128));
+                           d[i] = d[i+1] = d[i+2] = v;
+                       }
+                       ctx.putImageData(dati, 0, 0);
+                   } catch (e) { /* se il contrasto fallisce, si usa la foto com'è */ }
+                   // Ritaglio zona etichetta (via logo a sinistra e parte bassa):
+                   // sulle etichette Dobla nome e COD. stanno in alto a destra.
+                   const rit = document.createElement('canvas');
+                   const sx = canvas.width * 0.15, sy = canvas.height * 0.10;
+                   rit.width = Math.round(canvas.width * 0.85);
+                   rit.height = Math.round(canvas.height * 0.60);
+                   rit.getContext('2d').drawImage(canvas, sx, sy, rit.width, rit.height, 0, 0, rit.width, rit.height);
+                   URL.revokeObjectURL(url);
+                   resolve({ intera: canvas, ritaglio: rit });
+               };
+               img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('foto non valida')); };
+               img.src = url;
+           });
+       }
+
+       function estraiDaTesto(testo) {
+           const righe = testo.split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+           let nome = '', codice = '', art = '';
+           const reCod = /C[O0]D\.?\s*[:.]?\s*(\d[\d ]{3,}\d)/i;
+           for (const riga of righe) {
+               const m = riga.match(reCod);
+               if (m) {
+                   codice = m[1].replace(/\D/g, '');
+                   if (codice.length > 5) codice = codice.slice(0, 5);
+                   let grezzo = riga.slice(0, m.index);
+                   const mConf = grezzo.match(/\d+\s*[x×]\s*/i);
+                   if (mConf) grezzo = grezzo.slice(mConf.index + mConf[0].length); // via confezione e rumore prima, es. 6x
+                   nome = grezzo
+                       .replace(/^[^A-Za-zÀ-ÿ]+/, '')
+                       .replace(/^(?:[A-Za-zÀ-ÿ]{1,2}[.\s]+)+/, '') // via token corti di rumore (logo)
+                       .replace(/\s+/g, ' ')
+                       .trim()
+                       .toUpperCase();
+                   break;
+               }
+           }
+           const mArt = testo.match(/Art\.?\s*(\d[\d ]{5,}\d)/i);
+           if (mArt) art = mArt[1].replace(/\D/g, '');
+           return { nome, codice, art };
+       }
+
+       // Scelta foto: dalla fotocamera arriva una foto sola; dalla galleria
+       // possono arrivarne più insieme e allora vanno in coda.
+       async function fotoScelta(e) {
+           const files = Array.from(e.target.files || []);
+           e.target.value = '';
+           if (!files.length) return;
+           if (!fotoScaffale || !fotoRipiano) {
+               fotoStatus('Prima tocca scaffale e ripiano, poi scegli le foto.', 'warn');
+               return;
+           }
+           if (fotoCodaAttiva) {
+               // Altre foto scelte mentre la coda è in corso: si aggiungono in fondo.
+               fotoCoda.push(...files);
+               fotoCodaTotale += files.length;
+               aggiornaCodaUI();
+               fotoStatus(`Aggiunte ${files.length} foto in coda. Ora sei alla foto ${fotoCodaIndice} di ${fotoCodaTotale}.`);
+               return;
+           }
+           if (fotoInLettura) {
+               fotoStatus('Aspetta che finisca di leggere questa foto, poi scegli le altre.', 'warn');
+               return;
+           }
+           if (files.length > 1) {
+               if (document.getElementById('fotoFields').style.display === 'block') {
+                   fotoStatus('Salva o scarta prima la foto attuale, poi scegli più foto insieme dalla galleria.', 'warn');
+                   return;
+               }
+               fotoCoda = files.slice();
+               fotoCodaTotale = files.length;
+               fotoCodaIndice = 0;
+               fotoCodaSalvate = 0;
+               fotoCodaAggiornate = 0;
+               fotoCodaScartate = 0;
+               fotoCodaAnnullate = 0;
+               fotoCodaAttiva = true;
+               await avanzaCodaFoto();
+               return;
+           }
+           try {
+               await elaboraFoto(files[0]);
+           } catch (err) {
+               fotoInLettura = false;
+               fotoStatus('Questa foto non si è letta. Compila nome e codice a mano, oppure scartala e riprova.', 'err');
+               mostraCampiFoto('', '', '');
+           }
+       }
+
+       // Avanzamento coda: "Foto 2 di 5", quante ne restano, annulla rimaste.
+       // Durante la coda i pulsanti di scelta foto e "Nuova foto" spariscono
+       // (si va avanti da soli con Salva/Scarta); "Torna alla pagina
+       // principale" resta sempre e la coda resta in pausa dov'era.
+       function aggiornaCodaUI() {
+           const box = document.getElementById('fotoCodaBox');
+           box.style.display = fotoCodaAttiva ? 'block' : 'none';
+           document.getElementById('fotoSceltaRow').style.display = fotoCodaAttiva ? 'none' : 'flex';
+           document.getElementById('fotoNuovaBtn').style.display = fotoCodaAttiva ? 'none' : '';
+           const continua = fotoCodaAttiva && fotoCoda.length > 0;
+           document.getElementById('fotoSalvaBtn').textContent = continua ? '💾 Salva e continua' : '💾 Salva';
+           document.getElementById('fotoScartaBtn').textContent = continua ? 'Scarta e continua' : 'Scarta';
+           if (!fotoCodaAttiva) return;
+           document.getElementById('fotoCodaTitolo').textContent = `📷 Foto ${fotoCodaIndice} di ${fotoCodaTotale}`;
+           document.getElementById('fotoCodaInfo').textContent =
+               `Scaffale ${fotoScaffale} · ripiano ${fotoRipiano} · dopo questa ne restano ${fotoCoda.length}` +
+               (fotoCodaAnnullate ? ` · annullate ${fotoCodaAnnullate}` : '');
+           const annulla = document.getElementById('fotoCodaAnnulla');
+           annulla.style.display = fotoCoda.length ? 'block' : 'none';
+           annulla.textContent = fotoCoda.length === 1
+               ? '✖ Annulla la foto rimasta in coda'
+               : `✖ Annulla le ${fotoCoda.length} foto rimaste in coda`;
+       }
+
+       async function avanzaCodaFoto() {
+           if (!fotoCodaAttiva) return;
+           if (!fotoCoda.length) { fineCodaFoto(); return; }
+           fotoCodaIndice++;
+           const file = fotoCoda.shift();
+           aggiornaCodaUI();
+           document.getElementById('fotoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+           try {
+               await elaboraFoto(file);
+           } catch (err) {
+               fotoInLettura = false;
+               fotoStatus('Questa foto non si è letta. Compila nome e codice a mano, oppure tocca Scarta per passare alla successiva.', 'err');
+               mostraCampiFoto('', '', '');
+           }
+           aggiornaCodaUI();
+       }
+
+       function fineCodaFoto() {
+           const riepilogo = `✅ Coda finita (${fotoCodaTotale} foto) — Nuove salvate: ${fotoCodaSalvate} · Aggiornate (già in lista): ${fotoCodaAggiornate} · Scartate: ${fotoCodaScartate}` +
+               (fotoCodaAnnullate ? ` · Annullate: ${fotoCodaAnnullate}` : '') +
+               `. Scaffale ${fotoScaffale} ripiano ${fotoRipiano}: puoi scegliere altre foto o tornare alla pagina principale.`;
+           fotoCodaAttiva = false;
+           fotoCoda = [];
+           document.getElementById('fotoFields').style.display = 'none';
+           document.getElementById('fotoPreview').style.display = 'none';
+           aggiornaCodaUI();
+           fotoStatus(riepilogo);
+           document.getElementById('fotoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+       }
+
+       // Annulla solo le foto ancora in coda: quella in corso si finisce
+       // con Salva o Scarta, poi arriva il riepilogo.
+       function annullaCodaFoto() {
+           if (!fotoCodaAttiva || !fotoCoda.length) return;
+           const n = fotoCoda.length;
+           fotoCodaAnnullate += n;
+           fotoCoda = [];
+           aggiornaCodaUI();
+           fotoStatus(`Foto rimaste annullate (${n}). Finisci questa foto con Salva o Scarta.`, 'warn');
+       }
+
+       async function elaboraFoto(file) {
+           fotoInLettura = true;
+           document.getElementById('fotoFields').style.display = 'none';
+           let foto;
+           try {
+               foto = await ridimensionaFoto(file);
+           } catch (err) {
+               fotoStatus('Foto non leggibile. Riprova con un\'altra foto, oppure compila i campi a mano qui sotto.', 'err');
+               mostraCampiFoto('', '', '');
+               return;
+           }
+           const prev = document.getElementById('fotoPreview');
+           prev.src = foto.intera.toDataURL('image/jpeg', 0.85);
+           prev.style.display = 'block';
+           fotoStatus('Sto leggendo l\'etichetta…');
+           try {
+               await caricaTesseract();
+           } catch (err) {
+               fotoStatus('Lettura automatica non disponibile (serve internet la prima volta). Compila nome e codice a mano: scaffale ' + fotoScaffale + ' e ripiano ' + fotoRipiano + ' sono già impostati.', 'warn');
+               mostraCampiFoto('', '', '');
+               return;
+           }
+           const leggi = async (img) => {
+               try {
+                   const r = await Tesseract.recognize(img, 'eng+ita', { langPath: 'https://tessdata.projectnaptha.com/4.0.0_fast' });
+                   return r.data.text || '';
+               } catch (err) {
+                   const r = await Tesseract.recognize(img, 'eng');
+                   return r.data.text || '';
+               }
+           };
+           let letto;
+           try {
+               // Prima il ritaglio dell'etichetta (più veloce e pulito),
+               // se non trova il codice riprova sulla foto intera.
+               letto = estraiDaTesto(await leggi(foto.ritaglio));
+               if (!letto.codice) {
+                   const lettoIntera = estraiDaTesto(await leggi(foto.intera));
+                   letto = {
+                       nome: letto.nome || lettoIntera.nome,
+                       codice: lettoIntera.codice,
+                       art: letto.art || lettoIntera.art
+                   };
+               }
+           } catch (err) {
+               fotoStatus('Lettura non riuscita. Compila nome e codice a mano qui sotto, oppure fai una nuova foto più vicina all\'etichetta.', 'err');
+               mostraCampiFoto('', '', '');
+               return;
+           }
+           if (!letto.codice && !letto.nome) {
+               fotoStatus('Non ho trovato nome e codice in questa foto. Avvicinati all\'etichetta e riprova, oppure compila i campi a mano.', 'warn');
+           } else if (!letto.codice) {
+               fotoStatus('Ho letto il nome ma non il codice: controlla e aggiungi il COD. a mano.', 'warn');
+           } else {
+               fotoStatus('Controlla nome e codice, poi tocca Salva.');
+           }
+           mostraCampiFoto(letto.nome, letto.codice, letto.art);
+       }
+
+       function mostraCampiFoto(nome, codice, art) {
+           document.getElementById('fotoNome').value = nome || '';
+           document.getElementById('fotoCodice').value = codice || '';
+           fotoArtLetto = art || '';
+           const artEl = document.getElementById('fotoArt');
+           artEl.innerHTML = fotoArtLetto
+               ? `Art. letto: ${escapeHtml(fotoArtLetto)} <button type="button" onclick="usaArtComeCodice()">usa questo come codice</button>`
+               : '';
+           document.getElementById('fotoFields').style.display = 'block';
+           fotoInLettura = false;
+           aggiornaCodaUI();
+           controllaDuplicatoFoto();
+       }
+
+       function usaArtComeCodice() {
+           if (fotoArtLetto) {
+               document.getElementById('fotoCodice').value = fotoArtLetto;
+               controllaDuplicatoFoto();
+           }
+       }
+
+       // Niente doppioni: un prodotto è "già in lista" se ha lo stesso codice
+       // (anche se il nome letto dalla foto differisce leggermente, e anche
+       // se l'esistente non ha scaffale/ripiano scritti) oppure lo stesso
+       // nome. Solo se codice e nome sono entrambi diversi è un prodotto nuovo.
+       // Il codice si confronta senza spazi; il nome senza differenze di
+       // maiuscole, spazi doppi, apostrofi o trattini "tipografici".
+       function normalizzaCodice(c) {
+           return String(c || '').trim().replace(/\s+/g, '');
+       }
+
+       function normalizzaNome(n) {
+           return pulisciSimboliRotti(n).toUpperCase().replace(/\s+/g, ' ');
+       }
+
+       function trovaEsistente(nome, codice) {
+           const cod = normalizzaCodice(codice);
+           if (cod) {
+               const perCodice = prodotti.find(p => normalizzaCodice(p.codice) === cod);
+               if (perCodice) return perCodice;
+           }
+           const nom = normalizzaNome(nome);
+           if (nom) return prodotti.find(p => normalizzaNome(p.nome) === nom) || null;
+           return null;
+       }
+
+       function descrizionePosizione(p) {
+           if (!p.scaffale && !p.ripiano) return 'senza posizione';
+           return `a scaffale ${p.scaffale || '-'} ripiano ${p.ripiano || '-'}`;
+       }
+
+       // Cosa cambierà aggiornando l'esistente, detto in chiaro nella conferma.
+       // posizioneCompleta (flusso foto): scaffale e ripiano nuovi sostituiscono
+       // sempre i vecchi. In manuale un campo lasciato vuoto non cancella la
+       // posizione già scritta: aggiorna solo quello che hai compilato.
+       function dettaglioAggiornamento(esistente, dati, posizioneCompleta) {
+           const cambi = [];
+           if (dati.nome && normalizzaNome(dati.nome) !== normalizzaNome(esistente.nome)) {
+               cambi.push(`nome da "${esistente.nome}" a "${dati.nome}"`);
+           }
+           if (dati.codice && normalizzaCodice(dati.codice) !== normalizzaCodice(esistente.codice)) {
+               cambi.push(esistente.codice ? `codice da ${esistente.codice} a ${dati.codice}` : `codice ${dati.codice}`);
+           }
+           const nuovoScaffale = posizioneCompleta ? dati.scaffale : (dati.scaffale || esistente.scaffale);
+           const nuovoRipiano = posizioneCompleta ? dati.ripiano : (dati.ripiano || esistente.ripiano);
+           if (nuovoScaffale !== (esistente.scaffale || '') || nuovoRipiano !== (esistente.ripiano || '')) {
+               cambi.push(`posizione ${descrizionePosizione({ scaffale: nuovoScaffale, ripiano: nuovoRipiano })}`);
+           }
+           return cambi.length ? cambi.join(', ') : 'niente da cambiare, è già così';
+       }
+
+       function aggiornaEsistente(esistente, dati, posizioneCompleta) {
+           if (dati.nome) esistente.nome = dati.nome;
+           if (dati.codice) esistente.codice = dati.codice;
+           if (posizioneCompleta || dati.scaffale) esistente.scaffale = dati.scaffale;
+           if (posizioneCompleta || dati.ripiano) esistente.ripiano = dati.ripiano;
+       }
+
+       function controllaDuplicatoFoto() {
+           const nome = document.getElementById('fotoNome').value.trim().toUpperCase();
+           const codice = document.getElementById('fotoCodice').value.trim();
+           const dupEl = document.getElementById('fotoDup');
+           const esistente = (nome || codice) ? trovaEsistente(nome, codice) : null;
+           if (esistente) {
+               dupEl.textContent = `⚠️ Già in lista: ${esistente.nome} (codice ${esistente.codice || '-'}) ${descrizionePosizione(esistente)}. Con Salva aggiorni quello esistente a scaffale ${fotoScaffale} ripiano ${fotoRipiano}, senza crearne uno doppio.`;
+               dupEl.style.display = 'block';
+           } else {
+               dupEl.style.display = 'none';
+           }
+           return esistente;
+       }
+
+       function aggiornaSessioneFoto() {
+           const el = document.getElementById('fotoSession');
+           if (fotoSessioneCount === 0) { el.innerHTML = ''; return; }
+           el.innerHTML = `Registrati in questa sessione: <strong>${fotoSessioneCount}</strong>` +
+               '<ul>' + fotoUltimiSalvati.slice(-6).reverse().map(t => `<li>${escapeHtml(t)}</li>`).join('') + '</ul>';
+       }
+
+       async function salvaDaFoto() {
+         if (fotoSalvataggioInCorso) return;
+         fotoSalvataggioInCorso = true;
+         try {
+           const nome = document.getElementById('fotoNome').value.trim().toUpperCase();
+           const codice = document.getElementById('fotoCodice').value.trim();
+           if (!fotoScaffale || !fotoRipiano) { fotoStatus('\u26a0\ufe0f Tocca prima scaffale e ripiano, poi Salva.', 'warn'); await avviso('Tocca prima scaffale e ripiano.'); fotoSalvataggioInCorso = false; return; }
+           if (!nome) { fotoStatus('\u26a0\ufe0f Il nome articolo \u00e8 vuoto: scrivilo o fai una nuova foto.', 'warn'); await avviso('Il nome articolo \u00e8 vuoto: scrivilo o fai una nuova foto.'); fotoSalvataggioInCorso = false; return; }
+           const esistente = trovaEsistente(nome, codice);
+           let aggiornato = false;
+           if (esistente) {
+               const dati = { nome: nome, codice: codice, scaffale: fotoScaffale, ripiano: fotoRipiano };
+               const ok = await conferma(`"${esistente.nome}" è già in lista (${descrizionePosizione(esistente)}).\n\nOK = aggiorna il prodotto esistente: ${dettaglioAggiornamento(esistente, dati, true)}, senza crearne uno doppio\nAnnulla = non salvare`);
+               if (!ok) { fotoSalvataggioInCorso = false; return; }
+               aggiornaEsistente(esistente, dati, true);
+               aggiornato = true;
+               salvaStorage();
+               renderProducts(searchInput.value);
+               fotoSessioneCount++;
+               fotoUltimiSalvati.push(`${esistente.nome} (${esistente.codice || '-'}) → scaffale ${fotoScaffale} ripiano ${fotoRipiano} (aggiornato)`);
+           } else {
+               prodotti.push({
+                   id: Date.now(),
+                   nome: nome,
+                   codice: codice,
+                   scaffale: fotoScaffale,
+                   ripiano: fotoRipiano,
+                   manuale: true
+               });
+               salvaStorage();
+               renderProducts(searchInput.value);
+               fotoSessioneCount++;
+               fotoUltimiSalvati.push(`${nome} (${codice || '-'}) → scaffale ${fotoScaffale} ripiano ${fotoRipiano}`);
+           }
+           aggiornaSessioneFoto();
+           document.getElementById('fotoFields').style.display = 'none';
+           document.getElementById('fotoPreview').style.display = 'none';
+           if (fotoCodaAttiva) {
+               // Coda in corso: conta questa foto e passa da solo alla
+               // successiva (o al riepilogo se era l'ultima).
+               if (aggiornato) fotoCodaAggiornate++; else fotoCodaSalvate++;
+               await avanzaCodaFoto();
+               fotoSalvataggioInCorso = false;
+               return;
+           }
+           fotoStatus(aggiornato
+               ? `✅ Prodotto già in lista: aggiornata la posizione a scaffale ${fotoScaffale} ripiano ${fotoRipiano}, nessun doppione creato. Fotografa la prossima scatola.`
+               : `✅ Salvato. Scaffale ${fotoScaffale} ripiano ${fotoRipiano}: fotografa la prossima scatola.`);
+           fotoSalvataggioInCorso = false;
+         } catch (err) {
+           fotoSalvataggioInCorso = false;
+           fotoStatus('\u26a0\ufe0f Salvataggio non riuscito: ' + (err && err.message ? err.message : err) + '. Fai una foto a questa schermata per ricordare il messaggio.', 'warn');
+           await avviso('Salvataggio non riuscito: ' + (err && err.message ? err.message : err));
+         }
+       }
+
+       function scartaFoto() {
+           if (fotoCodaAttiva) {
+               // In coda, Scarta salta questa foto e passa alla successiva.
+               if (fotoInLettura || fotoSalvataggioInCorso) return;
+               fotoCodaScartate++;
+               document.getElementById('fotoFields').style.display = 'none';
+               document.getElementById('fotoPreview').style.display = 'none';
+               avanzaCodaFoto();
+               return;
+           }
+           document.getElementById('fotoFields').style.display = 'none';
+           document.getElementById('fotoPreview').style.display = 'none';
+           fotoStatus('Foto scartata, niente salvato. Fotografa la prossima scatola.');
+       }
+
+       function nuovaFoto() {
+           if (fotoCodaAttiva) return;
+           scartaFoto();
+           document.getElementById('fotoCamera').click();
+       }
+
+       // Righe vuote tra un'iniziale e l'altra nel PDF: le sceglie Michele
+       // (2 o 3) prima di creare il PDF, perché con 3 può uscire un foglio
+       // in più quasi vuoto. La scelta resta memorizzata per le volte dopo.
+       const RIGHE_VUOTE_KEY = 'trovaproduzioni_righe_vuote';
+       let righeVuoteScelte = 3;
+       try {
+           const salvate = parseInt(localStorage.getItem(RIGHE_VUOTE_KEY), 10);
+           if (salvate === 2 || salvate === 3) righeVuoteScelte = salvate;
+       } catch (e) { /* se la memoria non è disponibile, resta 3 */ }
+
+       function scegliRigheVuote(n) {
+           righeVuoteScelte = (n === 2) ? 2 : 3;
+           try { localStorage.setItem(RIGHE_VUOTE_KEY, String(righeVuoteScelte)); } catch (e) { /* vale almeno per questo PDF */ }
+           document.querySelectorAll('#printArea [data-righe-vuote]').forEach(b => {
+               const scelto = parseInt(b.dataset.righeVuote, 10) === righeVuoteScelte;
+               b.classList.toggle('selected', scelto);
+               b.setAttribute('aria-pressed', scelto ? 'true' : 'false');
+           });
+       }
+
+       async function listaStampabile() {
+           if (prodotti.length === 0) {
+               await avviso("Nessun prodotto presente da stampare!");
+               return;
+           }
+           const ordinati = [...prodotti].sort((a, b) => a.nome.localeCompare(b.nome, 'it', { numeric: true, sensitivity: 'base' }));
+           const data = new Date().toLocaleDateString('it-IT');
+           document.getElementById('printArea').innerHTML =
+               '<div class="righe-vuote-box">' +
+               '<div class="foto-label">Righe vuote tra le iniziali:</div>' +
+               '<div class="pick-row">' +
+               [2, 3].map(n => `<button type="button" class="pick-btn${righeVuoteScelte === n ? ' selected' : ''}" data-righe-vuote="${n}" aria-pressed="${righeVuoteScelte === n ? 'true' : 'false'}" onclick="scegliRigheVuote(${n})">${n} righe vuote</button>`).join('') +
+               '</div></div>' +
+               '<div class="print-toolbar">' +
+               '<button type="button" class="btn btn-success" onclick="creaPdfLista()">🖨️ Crea PDF da stampare</button>' +
+               '<button type="button" class="btn btn-outline" onclick="chiudiLista()">✖ Chiudi lista</button>' +
+               '</div>' +
+               '<p class="print-hint">Tocca «Crea PDF da stampare»: si crea il PDF con tutti gli articoli in memoria, uno per riga. Aprilo e da lì invialo alla stampante o salvalo.</p>' +
+               `<h1>TrovaProdotto — Lista articoli</h1>` +
+               `<p>Data: ${data} &nbsp;·&nbsp; Totale articoli: ${ordinati.length} &nbsp;·&nbsp; Ordine alfabetico</p>` +
+               '<table><colgroup><col class="col-nome"><col class="col-codice"><col class="col-scaffale"><col class="col-ripiano"></colgroup>' +
+               '<thead><tr><th>Nome</th><th>Codice</th><th class="centro">Scaffale</th><th class="centro">Ripiano</th></tr></thead><tbody>' +
+               ordinati.map(p => `<tr><td>${escapeHtml(p.nome)}</td><td>${escapeHtml(p.codice || '-')}</td><td class="centro">${escapeHtml(p.scaffale || '-')}</td><td class="centro">${escapeHtml(p.ripiano || '-')}</td></tr>`).join('') +
+               '</tbody></table>';
+           const area = document.getElementById('printArea');
+           area.classList.add('visible');
+           adattaRigheStampa();
+           area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       }
+
+       // Ogni articolo resta su una sola riga: se un nome è lungo,
+       // il suo carattere si rimpicciolisce finché ci sta tutto.
+       function adattaRigheStampa() {
+           document.querySelectorAll('#printArea th, #printArea td').forEach(cella => {
+               cella.style.fontSize = '';
+               let misura = parseFloat(getComputedStyle(cella).fontSize) || 12.8;
+               while (cella.scrollWidth > cella.clientWidth + 1 && misura > 5.8) {
+                   misura -= 0.5;
+                   cella.style.fontSize = misura + 'px';
+               }
+           });
+       }
+
+       // PDF A4 creato dall'app: ogni articolo tutto su una riga
+       // (nome, codice, scaffale, ripiano), in ordine alfabetico.
+       function testoPdf(t) {
+           return String(t ?? '')
+               .replace(/[–—]/g, '-').replace(/·/g, '-')
+               .replace(/[‘’‚‛]/g, "'").replace(/[“”]/g, '"')
+               .replace(/…/g, '...').replace(/™/g, 'TM').replace(/�/g, '-')
+               .replace(/[\\()]/g, '\\$&')
+               .replace(/[^\x20-\x7E]/g, c => {
+                   const codice = c.charCodeAt(0);
+                   return codice <= 255 ? '\\' + codice.toString(8).padStart(3, '0') : '?';
+               });
+       }
+
+       // Riscontro visibile della creazione PDF: messaggio a schermo e, quando
+       // il PDF è pronto, un pulsante per aprirlo (su iPhone il download
+       // automatico può non partire e senza questo sembra che non succeda nulla).
+       function mostraStatoPdf(testo, errore, url, nomeFile) {
+           const area = document.getElementById('printArea');
+           let box = document.getElementById('pdfPronto');
+           if (!box) {
+               box = document.createElement('div');
+               box.id = 'pdfPronto';
+               const toolbar = area.querySelector('.print-toolbar');
+               if (toolbar && toolbar.nextSibling) area.insertBefore(box, toolbar.nextSibling);
+               else area.insertBefore(box, area.firstChild);
+           }
+           box.className = 'pdf-pronto' + (errore ? ' err' : '');
+           box.innerHTML = '<p>' + escapeHtml(testo) + '</p>' + (url
+               ? '<a class="btn btn-success" href="' + url + '" download="' + escapeHtml(nomeFile || 'lista-articoli.pdf') + '" target="_blank" rel="noopener">📄 Apri il PDF creato</a>'
+               : '');
+           box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+           return box;
+       }
+
+       let pdfUrlCorrente = '';
+       async function creaPdfLista() {
+           if (prodotti.length === 0) { avviso("Nessun prodotto presente da stampare!"); return; }
+           mostraStatoPdf('Sto creando il PDF con tutti gli articoli…');
+           try {
+           const ordinati = [...prodotti].sort((a, b) => a.nome.localeCompare(b.nome, 'it', { numeric: true, sensitivity: 'base' }));
+           const data = new Date().toLocaleDateString('it-IT');
+           // Colonne sul foglio A4 (595 x 842 pt, margine 28 pt)
+           const colonne = [
+               { x: 28, larghezza: 291, titolo: 'Nome' },
+               { x: 319, larghezza: 97, titolo: 'Codice' },
+               { x: 416, larghezza: 75, titolo: 'Scaffale', centro: true },
+               { x: 491, larghezza: 76, titolo: 'Ripiano', centro: true }
+           ];
+           const altezzaRiga = 15;
+           const pagine = [];
+           let righe = [];
+           let y = 0;
+           // Divisori di una riga della tabella: bordo esterno e linee
+           // verticali tra nome/codice/scaffale/ripiano. Usati per
+           // intestazione, righe prodotto e righe vuote di separazione,
+           // così anche le vuote sono vere righe della tabella.
+           const disegnaDivisoriRiga = (yRiga) => {
+               righe.push('0.6 G 28 ' + (yRiga - 4) + ' 539 ' + altezzaRiga + ' re S');
+               colonne.slice(1).forEach(col => {
+                   righe.push('0.6 G ' + col.x + ' ' + (yRiga - 4) + ' m ' + col.x + ' ' + (yRiga - 4 + altezzaRiga) + ' l S');
+               });
+               righe.push('0 G');
+           };
+           const nuovaPagina = (prima) => {
+               righe = [];
+               pagine.push(righe);
+               if (prima) {
+                   righe.push('BT /F2 14 Tf 28 800 Td (TrovaProdotto - Lista articoli) Tj ET');
+                   righe.push(`BT /F1 9.5 Tf 28 784 Td (Data: ${data}   Totale articoli: ${ordinati.length}   Ordine alfabetico) Tj ET`);
+                   y = 762;
+               } else {
+                   y = 800;
+               }
+               // Intestazione colonne, ripetuta a ogni pagina
+               righe.push('0.93 g 28 ' + (y - 4) + ' 539 ' + altezzaRiga + ' re f 0 g');
+               colonne.forEach(col => {
+                   const tx = col.centro ? col.x + (col.larghezza - col.titolo.length * 5.2) / 2 : col.x + 4;
+                   righe.push(`BT /F2 9.5 Tf ${tx.toFixed(1)} ${y} Td (${testoPdf(col.titolo)}) Tj ET`);
+               });
+               disegnaDivisoriRiga(y);
+               y -= altezzaRiga;
+           };
+           nuovaPagina(true);
+           // Iniziale per raggruppare: prima lettera maiuscola (senza accenti);
+           // nomi che iniziano con numero o simbolo fanno gruppo con quel carattere.
+           const inizialeDi = (nome) => {
+               const primo = String(nome || '').trim().charAt(0);
+               if (!primo) return '-';
+               return primo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+           };
+           let inizialePrecedente = null;
+           ordinati.forEach(p => {
+               const iniziale = inizialeDi(p.nome);
+               if (inizialePrecedente !== null && iniziale !== inizialePrecedente) {
+                   // Cambio di iniziale: 2 o 3 righe vuote di separazione,
+                   // come scelto da Michele con i pulsanti sopra il tasto PDF,
+                   // disegnate come vere righe della tabella (bordi e
+                   // divisori verticali), solo senza testo dentro.
+                   // Se dopo le righe vuote non ci sta anche il prodotto,
+                   // si va a pagina nuova e le righe vuote si saltano:
+                   // niente righe vuote in testa alla pagina nuova.
+                   if (y - righeVuoteScelte * altezzaRiga < 40) nuovaPagina(false);
+                   else {
+                       for (let i = 0; i < righeVuoteScelte; i++) {
+                           disegnaDivisoriRiga(y);
+                           y -= altezzaRiga;
+                       }
+                   }
+               } else if (y < 40) {
+                   nuovaPagina(false);
+               }
+               inizialePrecedente = iniziale;
+               const valori = [p.nome, p.codice || '-', p.scaffale || '-', p.ripiano || '-'];
+               colonne.forEach((col, i) => {
+                   const valore = String(valori[i]);
+                   // Nome lungo: carattere più piccolo, ma tutto su una riga
+                   let misura = 9.5;
+                   const larghezzaTesto = valore.length * misura * 0.62;
+                   if (larghezzaTesto > col.larghezza - 8) misura = Math.max(6, (col.larghezza - 8) / (valore.length * 0.62));
+                   const tx = col.centro ? col.x + (col.larghezza - valore.length * misura * 0.62) / 2 : col.x + 4;
+                   righe.push(`BT /F1 ${misura.toFixed(1)} Tf ${tx.toFixed(1)} ${y} Td (${testoPdf(valore)}) Tj ET`);
+               });
+               disegnaDivisoriRiga(y);
+               y -= altezzaRiga;
+           });
+           // Assemblaggio del file PDF
+           const oggetti = [];
+           oggetti[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+           oggetti[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+           oggetti[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+           const idPagine = pagine.map((_, i) => 5 + i * 2);
+           oggetti[2] = `<< /Type /Pages /Kids [${idPagine.map(id => id + ' 0 R').join(' ')}] /Count ${pagine.length} >>`;
+           pagine.forEach((contenuto, i) => {
+               const stream = contenuto.join('\n');
+               oggetti[5 + i * 2] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`;
+               oggetti[6 + i * 2] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+           });
+           let pdf = '%PDF-1.4\n';
+           const posizioni = [0];
+           for (let i = 1; i < oggetti.length; i++) {
+               posizioni[i] = pdf.length;
+               pdf += `${i} 0 obj\n${oggetti[i]}\nendobj\n`;
+           }
+           const inizioXref = pdf.length;
+           pdf += `xref\n0 ${oggetti.length}\n0000000000 65535 f \n`;
+           for (let i = 1; i < oggetti.length; i++) {
+               pdf += String(posizioni[i]).padStart(10, '0') + ' 00000 n \n';
+           }
+           pdf += `trailer\n<< /Size ${oggetti.length} /Root 1 0 R >>\nstartxref\n${inizioXref}\n%%EOF`;
+           const nomeFile = `lista-articoli-${new Date().toISOString().slice(0, 10)}.pdf`;
+           const blob = new Blob([pdf], { type: 'application/pdf' });
+           if (pdfUrlCorrente) URL.revokeObjectURL(pdfUrlCorrente);
+           pdfUrlCorrente = URL.createObjectURL(blob);
+           mostraStatoPdf(`✅ PDF creato con ${ordinati.length} articoli, ${pagine.length} ${pagine.length === 1 ? 'foglio' : 'fogli'}, ${righeVuoteScelte} righe vuote tra le iniziali. Se non si apre da solo, tocca il pulsante qui sotto: dal PDF puoi stamparlo o salvarlo.`, false, pdfUrlCorrente, nomeFile);
+           const filePdf = (typeof File !== 'undefined') ? new File([blob], nomeFile, { type: 'application/pdf' }) : null;
+           const suIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent || '');
+           let puoCondividere = false;
+           try { puoCondividere = !!(suIPhone && filePdf && navigator.canShare && navigator.canShare({ files: [filePdf] })); } catch (e) { puoCondividere = false; }
+           if (puoCondividere) {
+               // Su iPhone si apre il foglio di condivisione: da lì Stampa o Salva.
+               try {
+                   await navigator.share({ files: [filePdf], title: 'Lista articoli' });
+               } catch (errShare) {
+                   if (errShare && errShare.name !== 'AbortError') {
+                       mostraStatoPdf('✅ PDF creato. Tocca il pulsante qui sotto per aprirlo, stamparlo o salvarlo.', false, pdfUrlCorrente, nomeFile);
+                   }
+               }
+           } else {
+               const link = document.createElement('a');
+               link.href = pdfUrlCorrente;
+               link.download = nomeFile;
+               document.body.appendChild(link);
+               link.click();
+               document.body.removeChild(link);
+           }
+           } catch (err) {
+               const msg = 'Creazione del PDF non riuscita: ' + (err && err.message ? err.message : err) + '. Fai una foto a questa schermata per ricordare il messaggio.';
+               mostraStatoPdf('⚠️ ' + msg, true);
+               await avviso(msg);
+           }
+       }
+
+       function chiudiLista() {
+           const area = document.getElementById('printArea');
+           area.classList.remove('visible');
+           area.innerHTML = '';
+       }
+
+       // ===== Prelievo da foto DDT (sola lettura, non modifica i dati) =====
+       // Michele usa i DDT/ordini cliente come lista di prelievo: fotografa
+       // il foglio, l'app trova le righe Dobla (nome e codice a 5 cifre in
+       // descrizione, es. "DAISY 79703 (200 PZ) - DOBLA") e mostra le
+       // posizioni di tutti in ordine di scaffale/ripiano.
+       let ddtInLettura = false;
+
+       function toggleDdtPanel() {
+           const panel = document.getElementById('ddtPanel');
+           const apri = !panel.classList.contains('active');
+           panel.classList.toggle('active', apri);
+           if (apri) {
+               document.getElementById('addForm').classList.remove('active');
+               document.getElementById('fotoPanel').classList.remove('active');
+               panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+               if (prodotti.length === 0) {
+                   ddtStatus('La lista prodotti è vuota: prima importa il CSV dal menù, così posso incrociare i codici del foglio con le posizioni.', 'warn');
+               }
+           }
+       }
+
+       function ddtStatus(msg, tipo) {
+           const el = document.getElementById('ddtStatus');
+           el.textContent = msg;
+           el.className = 'foto-status' + (tipo ? ' ' + tipo : '');
+           el.style.display = msg ? 'block' : 'none';
+       }
+
+       // === Prelievo DDT: logica di incrocio foglio/lista ===
+       // Testo normalizzato per il confronto dei nomi: maiuscole, senza
+       // accenti né punteggiatura. Nelle parole lo 0 letto al posto della O
+       // (D0BLA, BL0SSOM) e l'1 al posto della I (DA1SY) vengono corretti.
+       function tokenDDT(testo) {
+           const pulito = pulisciSimboliRotti(testo).toUpperCase()
+               .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+               .replace(/[^A-Z0-9]+/g, ' ').trim();
+           if (!pulito) return [];
+           const token = pulito.split(' ').map(tok => {
+               const lettere = (tok.match(/[A-Z]/g) || []).length;
+               if (lettere >= 3) return tok.replace(/0/g, 'O').replace(/1/g, 'I');
+               return tok;
+           });
+           // La misura in cm/mm distingue le varianti (TARTELLETTE CUP
+           // 5 CM contro 7 CM): "5 CM", "5CM" e "5 cm" diventano lo
+           // stesso token 5CM, così le due varianti non si confondono.
+           const uniti = [];
+           for (let i = 0; i < token.length; i++) {
+               if (/^\d+$/.test(token[i]) && (token[i + 1] === 'CM' || token[i + 1] === 'MM')) {
+                   uniti.push(token[i] + token[i + 1]);
+                   i++;
+               } else {
+                   uniti.push(token[i]);
+               }
+           }
+           return uniti;
+       }
+
+       // Parole che distinguono una variante dall'altra: se mancano nel
+       // foglio, il prodotto con quella parola NON va aggiunto per solo
+       // nome (CURVY LEAF GREEN nel foglio non è il LARGE, TARTELLETTE
+       // CUP 5CM non è la 7CM).
+       const VARIANTI_DDT = ['LARGE', 'SMALL', 'MINI', 'MAXI', 'MEDIUM', 'XL', 'XXL',
+           'GREEN', 'RED', 'PINK', 'WHITE', 'BLACK', 'DARK', 'LIGHT', 'BLUE',
+           'YELLOW', 'ORANGE', 'PURPLE', 'BROWN', 'GOLD', 'SILVER',
+           'ROSA', 'VERDE', 'BIANCO', 'NERO', 'GIALLO', 'BLU', 'ROSSO',
+           'MARRONE', 'ORO', 'ARGENTO', 'CHIARO', 'SCURO'];
+       function eTokenVarianteDDT(tok) {
+           return /^\d+(CM|MM)$/.test(tok) || VARIANTI_DDT.indexOf(tok) !== -1;
+       }
+       // Due nomi hanno varianti in conflitto? (5CM contro 7CM, LARGE
+       // presente in uno solo): allora non sono lo stesso prodotto.
+       function conflittoVarianteDDT(tokenA, tokenB) {
+           const varA = tokenA.filter(eTokenVarianteDDT);
+           const varB = tokenB.filter(eTokenVarianteDDT);
+           return varA.some(t => varB.indexOf(t) === -1) ||
+               varB.some(t => varA.indexOf(t) === -1);
+       }
+
+       // Parole significative di un nome in lista: via numeri, unità e
+       // paroline corte, così "CURLS DARK - 1.5KG" diventa CURLS DARK e
+       // si ritrova nella riga "CURLS DARK DOBLA 41120 1,5kg".
+       const UNITA_DDT = ['KG', 'PZ', 'GR', 'ML', 'CM', 'MM', 'LT', 'NR', 'CONF', 'X'];
+       function tokenSignificativiDDT(nome) {
+           // Via anche confezioni e pesi attaccati al nome (288PZ, 1.5KG
+           // diventa 1 + 5KG) e la parola DOBLA: sul foglio la confezione
+           // può essere diversa da quella in lista.
+           // Misure e pezzi (72 PZ, KG) restano fuori, ma la misura in
+           // cm/mm resta: è quella che distingue 5 CM da 7 CM.
+           return tokenDDT(nome).filter(tok =>
+               /^\d+(CM|MM)$/.test(tok) ||
+               (tok.length >= 3 && !/^\d/.test(tok) &&
+               UNITA_DDT.indexOf(tok) === -1 && tok !== 'DOBLA'));
+       }
+
+       // Riga del foglio che parla di un prodotto Dobla (anche se DOBLA è
+       // letto con una lettera sbagliata o attaccato ad altre parole).
+       function eRigaDoblaDDT(tokenRiga) {
+           if (tokenRiga.join('').indexOf('DOBLA') !== -1) return true; // anche spezzato: DOB LA
+           return tokenRiga.some(tok =>
+               (tok.length === 5 && distanzaDDT(tok, 'DOBLA') <= 1));
+       }
+
+       // Quanto una parola letta somiglia a quella attesa: 2 = uguale o
+       // contenuta in una parola attaccata (DARK in DARKDOBLA41120,
+       // BLOSSOM in IPERCHBLOSSOM), 1 = una lettera sbagliata, 0 = no.
+       function qualitaTokenDDT(atteso, letto) {
+           if (atteso === letto) return 2;
+           if (/^\d+(CM|MM)$/.test(atteso) && letto.indexOf(atteso) !== -1) return 2; // CUP5CM
+           if (atteso.length >= 4 && letto.length > atteso.length && letto.indexOf(atteso) !== -1) return 2;
+           // Abbreviazione in lista (TARTELL. per TARTELLETTE): vale come
+           // somiglianza, non come parola esatta.
+           if (letto.length >= 5 && atteso.length > letto.length && atteso.indexOf(letto) === 0) return 1;
+           if (atteso.length >= 4 && distanzaDDT(atteso, letto) <= 1) return 1;
+           return 0;
+       }
+
+       // Parole del nome cercate dentro una riga del foglio, anche con
+       // altre parole in mezzo (CURLS DARK DOBLA 41120). Prima in ordine;
+       // se in lista l'ordine è diverso da quello del foglio, si riprova
+       // senza ordine (ogni parola del nome su una parola diversa della
+       // riga). Restituisce anche quali parole mancano e dove sono state
+       // trovate, per distinguere occorrenze diverse sulla stessa riga.
+       function matchNomeInRigaDDT(tokenNome, tokenRiga) {
+           const inOrdine = () => {
+               let idx = 0;
+               const trovate = [], posizioni = [];
+               let forti = 0;
+               tokenNome.forEach(atteso => {
+                   let scelto = -1, qualitaScelto = 0;
+                   for (let j = idx; j < tokenRiga.length; j++) {
+                       const q = qualitaTokenDDT(atteso, tokenRiga[j]);
+                       if (q === 2) { scelto = j; qualitaScelto = 2; break; }
+                       if (q === 1 && scelto === -1) { scelto = j; qualitaScelto = 1; }
+                   }
+                   if (scelto !== -1) {
+                       trovate.push(atteso);
+                       posizioni.push(scelto);
+                       if (qualitaScelto === 2) forti++;
+                       idx = scelto + 1;
+                   }
+               });
+               return { matched: trovate.length, forti: forti, trovate: trovate, posizioni: posizioni };
+           };
+           const senzaOrdine = () => {
+               const usate = new Set();
+               const trovate = [], posizioni = [];
+               let forti = 0;
+               // Prima le parole esatte, poi quelle somiglianti.
+               [2, 1].forEach(qualitaCercata => {
+                   tokenNome.forEach(atteso => {
+                       if (trovate.indexOf(atteso) !== -1) return;
+                       for (let j = 0; j < tokenRiga.length; j++) {
+                           if (usate.has(j)) continue;
+                           if (qualitaTokenDDT(atteso, tokenRiga[j]) === qualitaCercata) {
+                               usate.add(j);
+                               trovate.push(atteso);
+                               posizioni.push(j);
+                               if (qualitaCercata === 2) forti++;
+                               break;
+                           }
+                       }
+                   });
+               });
+               return { matched: trovate.length, forti: forti, trovate: trovate, posizioni: posizioni };
+           };
+           let m = inOrdine();
+           if (m.matched < tokenNome.length) {
+               const m2 = senzaOrdine();
+               if (m2.matched > m.matched || (m2.matched === m.matched && m2.forti > m.forti)) m = m2;
+           }
+           m.mancanti = tokenNome.filter(tok => m.trovate.indexOf(tok) === -1);
+           return m;
+       }
+
+       // Regole di accettazione prudenti, per non inventare prodotti da
+       // prezzi, date o altre righe: servono TUTTE le parole significative
+       // del nome. Unica eccezione: una parola generica in più in lista
+       // (non una variante: mai LARGE, colori o misure) può mancare se
+       // la riga, o quella vicina, è una riga DOBLA e le altre parole
+       // ci sono tutte. Così CURVY LEAF GREEN nel foglio non fa comparire
+       // anche il LARGE, e TARTELLETTE CUP 5CM non fa comparire la 7CM.
+       function nomeAccettatoDDT(tokenNome, m, rigaDobla) {
+           if (!m.matched) return false;
+           if (tokenNome.length === 1) {
+               if (tokenNome[0].length < 4) return m.forti >= 1 && rigaDobla;
+               return m.forti >= 1 || rigaDobla;
+           }
+           if (m.matched === tokenNome.length) {
+               return m.forti >= Math.ceil(tokenNome.length / 2);
+           }
+           return rigaDobla && tokenNome.length >= 3 &&
+               m.matched === tokenNome.length - 1 && m.forti >= 2 &&
+               m.mancanti.length === 1 && !eTokenVarianteDDT(m.mancanti[0]);
+       }
+
+       // Due nomi si riferiscono allo stesso prodotto? Parole di uno
+       // contenute nell'altro, oppure almeno due parole in comune di cui
+       // una lunga (così CURLS DARK non si confonde con CURLS WHITE).
+       function nomiSiSomiglianoDDT(tokenA, tokenB) {
+           if (!tokenA.length || !tokenB.length) return false;
+           const comuni = tokenA.filter(a => tokenB.some(b =>
+               qualitaTokenDDT(a, b) === 2 || qualitaTokenDDT(b, a) === 2));
+           if (comuni.length === Math.min(tokenA.length, tokenB.length)) return true;
+           return comuni.length >= 2 && comuni.some(tok => tok.length >= 5);
+       }
+
+       // Stesso prodotto davvero: si somigliano E non hanno varianti in
+       // conflitto (5CM/7CM, LARGE sì/no). Serve a non fondere la
+       // variante sbagliata con quella giusta trovata per codice.
+       function nomiStessoProdottoDDT(tokenA, tokenB) {
+           return nomiSiSomiglianoDDT(tokenA, tokenB) &&
+               !conflittoVarianteDDT(tokenA, tokenB);
+       }
+
+       function distanzaDDT(a, b) {
+           if (Math.abs(a.length - b.length) > 1) return 2;
+           const dp = [];
+           for (let i = 0; i <= a.length; i++) dp.push([i]);
+           for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+           for (let i = 1; i <= a.length; i++) {
+               for (let j = 1; j <= b.length; j++) {
+                   dp[i][j] = Math.min(
+                       dp[i - 1][j] + 1, dp[i][j - 1] + 1,
+                       dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+               }
+           }
+           return dp[a.length][b.length];
+       }
+
+       // Il nome è nel foglio? Parole in fila nel testo, con tolleranza di
+       // una lettera sbagliata nelle parole lunghe (lettura OCR imperfetta).
+       function nomeNelFoglioDDT(tokenNome, tokenFoglio, testoFoglio) {
+           if (!tokenNome.length) return false;
+           if (tokenNome.length === 1) {
+               return tokenNome[0].length >= 4 && tokenFoglio.indexOf(tokenNome[0]) !== -1;
+           }
+           if ((' ' + testoFoglio + ' ').indexOf(' ' + tokenNome.join(' ') + ' ') !== -1) return true;
+           for (let i = 0; i + tokenNome.length <= tokenFoglio.length; i++) {
+               let esatte = 0, ok = true;
+               for (let j = 0; j < tokenNome.length; j++) {
+                   const atteso = tokenNome[j], letto = tokenFoglio[i + j];
+                   if (atteso === letto) { esatte++; continue; }
+                   if (atteso.length >= 5 && distanzaDDT(atteso, letto) <= 1) continue;
+                   ok = false; break;
+               }
+               if (ok && esatte >= Math.ceil(tokenNome.length / 2)) return true;
+           }
+           return false;
+       }
+
+       // Codici a 5 cifre candidati nel testo. Tollera le confusioni OCR
+       // tipiche (O per 0, I/l per 1, S per 5, B per 8), il codice attaccato
+       // ad altre parole (DAISY79103, DOBLA41120, (360PZ)77773) e quello
+       // spezzato da uno spazio (777 73). Restituisce { tutti, sicuri }:
+       // i codici spezzati contano solo se sono in lista, perché prezzi e
+       // quantità spezzati (50 9950) non devono diventare prodotti.
+       // I numeri lunghi (codice articolo 5000087, date, telefono) non
+       // vengono tagliati a pezzi, salvo il codice in lista dentro un
+       // numero di 6 cifre (411201 da "41120 1,5kg" letto attaccato).
+       function estraiCodiciDDT(testo, codiciLista) {
+           const tutti = new Set();
+           const sicuri = new Set();
+           const normalizza = s => s.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/B/g, '8')
+               .replace(/A/g, '4').replace(/Z/g, '2').replace(/G/g, '6');
+           String(testo || '').split(/\r?\n/).forEach(riga => {
+               const maiusc = riga.toUpperCase();
+               const rigaDobla = eRigaDoblaDDT(tokenDDT(riga));
+               let m;
+               const reToken = /(?:^|[^0-9A-Z])([0-9OILSBAZG]{5})(?![0-9A-Z])/g;
+               while ((m = reToken.exec(maiusc)) !== null) {
+                   const cifre = (m[1].match(/\d/g) || []).length;
+                   if (cifre < 3) continue;
+                   // A/Z/G scambiate per 4/2/6 solo se il resto è quasi
+                   // tutto cifre (1121A sì, una parola con numeri no).
+                   if (/[AZG]/.test(m[1]) && cifre < 4) continue;
+                   const cod = normalizza(m[1]);
+                   tutti.add(cod);
+                   sicuri.add(cod);
+               }
+               const paroleLunghe = maiusc.match(/[0-9A-Z]{6,}/g) || [];
+               paroleLunghe.forEach(tok => {
+                   const haLettere = /[A-Z]/.test(tok);
+                   if (!haLettere && tok.length !== 6) return;
+                   for (let i = 0; i + 5 <= tok.length; i++) {
+                       const finestra = tok.slice(i, i + 5);
+                       if (!/^[0-9OILSBAZG]{5}$/.test(finestra)) continue;
+                       if ((finestra.match(/\d/g) || []).length < 4) continue;
+                       const cod = normalizza(finestra);
+                       if ((codiciLista && codiciLista.has(cod)) || (haLettere && rigaDobla)) {
+                           tutti.add(cod);
+                           sicuri.add(cod);
+                       }
+                   }
+               });
+               const reSpezzato = /(?:^|[^0-9.,\/])(\d{3}) (\d{2})(?![0-9.,\/])|(?:^|[^0-9.,\/])(\d{2}) (\d{3})(?![0-9.,\/])/g;
+               while ((m = reSpezzato.exec(maiusc)) !== null) {
+                   const codSpezzato = (m[1] || m[3]) + (m[2] || m[4]);
+                   tutti.add(codSpezzato);
+                   // Codice spezzato sicuro solo sulla stessa riga DOBLA:
+                   // nella riga vicina può essere prezzo + IVA (860 10).
+                   if (rigaDobla) sicuri.add(codSpezzato);
+               }
+           });
+           return { tutti: tutti, sicuri: sicuri };
+       }
+
+       // Nome leggibile da una riga DOBLA il cui codice non è in lista:
+       // via date, prezzi, codici lunghi, confezioni e la parola DOBLA.
+       function nomeDaRigaDDT(riga, codice) {
+           const pulita = String(riga || '').toUpperCase()
+               .replace(/\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}/g, ' ')
+               .replace(/\d+[.,]\d+/g, ' ')
+               .replace(/\(\s*\d+\s*PZ\s*\)/g, ' ')
+               .replace(/\b\d{6,}\b/g, ' ')
+               .replace(new RegExp(codice, 'g'), ' ')
+               .replace(/([A-ZÀ-Þ])\d{4,}/g, '$1 ')
+               .replace(/\d{4,}([A-ZÀ-Þ])/g, ' $1')
+               .replace(/D[O0]BLA/g, ' ')
+               .replace(/[^A-ZÀ-Þ0-9 ]+/g, ' ')
+               .replace(/\b(\d+)\s+(CM|MM)\b/g, '$1$2')
+               .replace(/\s+/g, ' ').trim();
+           // Via unità di misura e paroline di colonna (N., KG, QTA...):
+           // resta il nome, con la misura in cm se c'è (5CM).
+           const parole = pulita.split(' ').filter(p =>
+               /[A-ZÀ-Þ]/.test(p) && p.length >= 2 &&
+               ['KG', 'LT', 'NR', 'QTA', 'LOTTO', 'SCAD', 'PZ'].indexOf(p) === -1);
+           const nome = parole.slice(0, 6).join(' ');
+           return nome.length >= 3 ? nome : '';
+       }
+
+       // Incrocia il testo letto dal foglio con la lista: prima i codici
+       // (sicuri), poi i nomi per le righe senza codice leggibile o con
+       // codice sul foglio diverso da quello in lista (es. DAISY sul
+       // foglio 79103, in lista 77755: si trova per nome e il codice
+       // del foglio viene annotato, senza doppione in fondo).
+       function trovaProdottiNelDDT(testo) {
+           const perCodice = new Map();
+           prodotti.forEach(p => {
+               const cod = normalizzaCodice(p.codice);
+               if (!cod) return;
+               const gia = perCodice.get(cod);
+               if (!gia || (!(gia.scaffale || gia.ripiano) && (p.scaffale || p.ripiano))) perCodice.set(cod, p);
+           });
+           const codiciLista = new Set(perCodice.keys());
+
+           const righe = String(testo || '').split(/\r?\n/);
+           const righeToken = righe.map(r => tokenDDT(r));
+           const righeDobla = righeToken.map(tok => eRigaDoblaDDT(tok));
+           const codiciPerRiga = righe.map(r => estraiCodiciDDT(r, codiciLista));
+           const codiciFoglio = estraiCodiciDDT(testo, codiciLista);
+
+           const trovati = new Map(); // id prodotto -> { prodotto, via, codiceFoglio, riga }
+           let codiciRiconosciuti = 0;
+           codiciFoglio.tutti.forEach(cod => {
+               const p = perCodice.get(cod);
+               if (p && !trovati.has(p.id)) {
+                   const riga = codiciPerRiga.findIndex(c => c.tutti.has(cod));
+                   trovati.set(p.id, { prodotto: p, via: 'codice', codiceFoglio: cod, riga: riga });
+                   codiciRiconosciuti++;
+               }
+           });
+
+           // Nomi presenti nel foglio senza codice riconosciuto: cercati
+           // riga per riga (parole in ordine, anche con altre in mezzo) e
+           // nel testo intero per i nomi spezzati su due righe.
+           const tokenFoglio = tokenDDT(testo);
+           const testoFoglio = tokenFoglio.join(' ');
+           const candidatiNome = [];
+           prodotti.forEach(p => {
+               if (trovati.has(p.id)) return;
+               const tokenNome = tokenSignificativiDDT(p.nome);
+               if (!tokenNome.length) return;
+               let migliore = null;
+               righeToken.forEach((tokenRiga, i) => {
+                   if (!tokenRiga.length) return;
+                   // DOBLA può stare sulla riga vicina: nome a capo e
+                   // codice con DOBLA sulla riga sotto (TARTELLETTE CUP
+                   // 5 cm / 11214 - DOBLA), o il contrario.
+                   const doblaVicina = righeDobla[i] || righeDobla[i - 1] || righeDobla[i + 1];
+                   const m = matchNomeInRigaDDT(tokenNome, tokenRiga);
+                   if (!nomeAccettatoDDT(tokenNome, m, doblaVicina)) return;
+                   const esatto = m.matched === tokenNome.length;
+                   const punti = (esatto ? 10 : 0) + m.matched * 2 + m.forti + (doblaVicina ? 1 : 0);
+                   if (!migliore || punti > migliore.punti) {
+                       migliore = { riga: i, punti: punti, esatto: esatto, trovate: m.trovate, posizioni: m.posizioni };
+                   }
+               });
+               if (!migliore && nomeNelFoglioDDT(tokenNome, tokenFoglio, testoFoglio)) {
+                   migliore = { riga: -1, punti: 0, esatto: true, trovate: tokenNome.slice(), posizioni: [] };
+               }
+               if (migliore) {
+                   candidatiNome.push({
+                       prodotto: p, tokenNome: tokenNome, riga: migliore.riga,
+                       esatto: migliore.esatto, trovate: migliore.trovate,
+                       posizioni: migliore.posizioni,
+                       codiciRiga: migliore.riga >= 0
+                           ? Array.from(codiciPerRiga[migliore.riga].sicuri) : []
+                   });
+               }
+           });
+           // Doppioni di famiglia: sulla stessa occorrenza vince la
+           // corrispondenza più precisa. Se un codice esatto è nel foglio,
+           // quel prodotto è quello giusto e le varianti con nome simile
+           // non si aggiungono per solo nome (CURVY LEAF GREEN 77796 nel
+           // foglio: niente LARGE; TARTELLETTE CUP 5CM: niente 7CM).
+           // Su righe diverse, con nome completo e codice proprio, invece
+           // possono essere due prodotti veri e restano entrambi.
+           const sequenzeCodice = Array.from(trovati.values()).map(t => ({
+               tokenNome: tokenSignificativiDDT(t.prodotto.nome), riga: t.riga,
+               esatto: true, viaCodice: true, codiceFoglio: t.codiceFoglio, posizioni: []
+           }));
+           candidatiNome.sort((a, b) =>
+               (b.esatto ? 1 : 0) - (a.esatto ? 1 : 0) ||
+               b.tokenNome.length - a.tokenNome.length ||
+               ((b.prodotto.scaffale || b.prodotto.ripiano) ? 1 : 0) - ((a.prodotto.scaffale || a.prodotto.ripiano) ? 1 : 0));
+           const sequenzeNome = [];
+           candidatiNome.forEach(c => {
+               const stessaOccorrenza = seq => {
+                   if (seq.riga === -1 || c.riga === -1) return true;
+                   if (seq.riga === c.riga) return true;
+                   if (Math.abs(seq.riga - c.riga) > 1) return false;
+                   // Righe vicine: nome e codice a capo sono la stessa
+                   // occorrenza, a meno che la riga del candidato abbia
+                   // un codice proprio diverso (prodotto distinto).
+                   if (seq.viaCodice) {
+                       return !(c.esatto && c.codiciRiga.some(cod => cod !== seq.codiceFoglio));
+                   }
+                   return !(c.esatto && seq.esatto);
+               };
+               const contenutoIn = (piccolo, grande) =>
+                   piccolo.every(tok => grande.indexOf(tok) !== -1);
+               const doppione = sequenzeCodice.concat(sequenzeNome).some(seq =>
+                   stessaOccorrenza(seq) && (
+                       contenutoIn(c.tokenNome, seq.tokenNome) ||
+                       contenutoIn(seq.tokenNome, c.tokenNome) ||
+                       (!c.esatto && contenutoIn(c.trovate, seq.tokenNome))
+                   ));
+               if (!doppione) {
+                   sequenzeNome.push({
+                       tokenNome: c.tokenNome, riga: c.riga, esatto: c.esatto,
+                       viaCodice: false, codiceFoglio: '', posizioni: c.posizioni
+                   });
+                   trovati.set(c.prodotto.id, { prodotto: c.prodotto, via: 'nome', codiceFoglio: '', riga: c.riga });
+               }
+           });
+
+           // Righe Dobla con codice non in lista: prima si cerca il
+           // prodotto in lista per parole chiave del nome (codice sul
+           // foglio diverso da quello in lista, o nome scritto in forma
+           // diversa: misure e pezzi non contano, le varianti sì). Se
+           // proprio non si incrocia con niente, va in fondo come
+           // "nel foglio ma non in lista", con nome e codice letti.
+           const nonInLista = [];
+           codiciFoglio.sicuri.forEach(cod => {
+               if (perCodice.has(cod)) return;
+               // DOBLA sulla stessa riga del codice, o su quella vicina
+               // (nome/codice a capo). I codici spezzati da uno spazio
+               // (112 14) contano solo sulla stessa riga DOBLA.
+               let idx = righe.findIndex((r, i) => righeDobla[i] && codiciPerRiga[i].sicuri.has(cod));
+               if (idx === -1) {
+                   idx = righe.findIndex((r, i) =>
+                       codiciPerRiga[i].sicuri.has(cod) && (righeDobla[i - 1] || righeDobla[i + 1]));
+               }
+               if (idx === -1) return;
+               let nome = nomeDaRigaDDT(righe[idx], cod);
+               let tokenNome = tokenSignificativiDDT(nome);
+               if (tokenNome.length < 2 && idx > 0 &&
+                   !(righeDobla[idx - 1] && codiciPerRiga[idx - 1].sicuri.size > 0)) {
+                   // Nome sulla riga sopra e codice a capo, es.
+                   // "TARTELLETTE CUP 5 cm (72 pz)" / "11214 - DOBLA",
+                   // "PEACH BLOSSOM LIGHT PINK (200" / "PZ) 78026 DOBLA"
+                   const nomeSopra = nomeDaRigaDDT(righe[idx - 1], cod);
+                   const tokenSopra = tokenSignificativiDDT(nomeSopra);
+                   if (tokenSopra.length >= 2) {
+                       nome = tokenNome.length && tokenSopra.indexOf(tokenNome[0]) === -1
+                           ? nomeSopra + ' ' + nome : nomeSopra;
+                       tokenNome = tokenSignificativiDDT(nome);
+                   }
+               }
+               if (tokenNome.length) {
+                   const giaTrovato = Array.from(trovati.values()).find(t => {
+                       const tokenProd = tokenSignificativiDDT(t.prodotto.nome);
+                       if (nomiStessoProdottoDDT(tokenNome, tokenProd)) return true;
+                       // Già trovato per nome sulla riga vicina (nome in
+                       // lista con una parola generica in più): questo
+                       // codice è il suo, anche se la misura sul foglio
+                       // non è scritta nel nome in lista.
+                       const comuni = tokenNome.filter(tok => tokenProd.indexOf(tok) !== -1);
+                       return t.via === 'nome' && Math.abs(t.riga - idx) <= 1 && comuni.length >= 2;
+                   });
+                   if (giaTrovato) {
+                       if (!giaTrovato.codiceFoglio) giaTrovato.codiceFoglio = cod;
+                       return;
+                   }
+                   // Prodotto in lista non ancora trovato, riconosciuto
+                   // dalle parole chiave: vince chi copre meglio il nome
+                   // letto, senza varianti in conflitto o mancanti.
+                   let migliore = null;
+                   prodotti.forEach(p => {
+                       if (trovati.has(p.id)) return;
+                       const tokenProd = tokenSignificativiDDT(p.nome);
+                       if (!tokenProd.length || conflittoVarianteDDT(tokenNome, tokenProd)) return;
+                       const comuni = tokenNome.filter(tok =>
+                           tokenProd.some(tp => qualitaTokenDDT(tp, tok) === 2));
+                       const mancantiVariante = tokenProd.some(tok =>
+                           eTokenVarianteDDT(tok) && tokenNome.indexOf(tok) === -1);
+                       if (mancantiVariante) return;
+                       const ok = comuni.length >= 2
+                           ? comuni.length >= tokenNome.length - 1 && comuni.length >= tokenProd.length - 1
+                           : comuni.length === 1 && tokenNome.length === 1 && tokenProd.length === 1;
+                       if (!ok) return;
+                       const punti = comuni.length * 3 +
+                           (comuni.length === tokenProd.length ? 2 : 0) +
+                           ((p.scaffale || p.ripiano) ? 1 : 0);
+                       if (!migliore || punti > migliore.punti) migliore = { prodotto: p, punti: punti };
+                   });
+                   if (migliore) {
+                       trovati.set(migliore.prodotto.id, {
+                           prodotto: migliore.prodotto, via: 'nome', codiceFoglio: cod, riga: idx
+                       });
+                       return;
+                   }
+               }
+               if (!nome) {
+                   // DOBLA e codice ci sono ma il nome non si legge:
+                   // si segnala comunque il codice, senza inventare il nome.
+                   if (!righeDobla[idx]) return;
+                   nome = 'Prodotto Dobla (nome non letto)';
+                   tokenNome = [];
+               }
+               const doppione = nonInLista.some(n =>
+                   n.codice === cod ||
+                   (tokenNome.length && nomiStessoProdottoDDT(tokenNome, tokenSignificativiDDT(n.nome))));
+               if (!doppione) nonInLista.push({ nome: nome, codice: cod });
+           });
+
+           const elenco = Array.from(trovati.values());
+           return {
+               trovati: elenco,
+               nonInLista: nonInLista,
+               codiciRiconosciuti: codiciRiconosciuti,
+               punteggio: codiciRiconosciuti * 3 + elenco.length + nonInLista.length * 2 +
+                   (testoFoglio.indexOf('DOBLA') !== -1 ? 1 : 0)
+           };
+       }
+       // === Fine logica incrocio ===
+
+       // === Unione prelievo: una sola lista per più foto dello stesso
+       // foglio. Aggiungere una foto (es. metà sopra e metà sotto in due
+       // foto ravvicinate) unisce i prodotti senza doppioni e senza
+       // perdere quelli già segnati come presi. ===
+       let ddtItems = new Map(); // chiave -> { key, prodotto, nome, codice, codiceFoglio, nonInLista, preso }
+       let ddtInserimentoKey = null; // scheda "non in lista" con inserimento aperto
+       let ddtFotoLette = 0;
+       let ddtInteragito = false;
+
+       function unisciRisultatoDDT(risultato) {
+           const chiaviPrima = new Set(ddtItems.keys());
+           (risultato.trovati || []).forEach(t => {
+               const key = 'p:' + t.prodotto.id;
+               const esistente = ddtItems.get(key);
+               if (esistente) {
+                   if (t.codiceFoglio && !esistente.codiceFoglio) esistente.codiceFoglio = t.codiceFoglio;
+                   return;
+               }
+               // Variante trovata per solo nome in un altro passaggio,
+               // mentre la variante giusta è già in lista (di solito per
+               // codice esatto): non si aggiunge, è lo stesso prodotto
+               // letto in un altro modo (5CM/7CM, base/LARGE). Se invece
+               // ha un codice foglio suo e diverso, resta.
+               if (t.via === 'nome') {
+                   const tokenT = tokenSignificativiDDT(t.prodotto.nome);
+                   const varianteGiaInLista = Array.from(ddtItems.values()).some(it => {
+                       if (!chiaviPrima.has(it.key) || it.nonInLista || !it.prodotto) return false;
+                       if (t.codiceFoglio && t.codiceFoglio !== it.codice &&
+                           t.codiceFoglio !== it.codiceFoglio) return false;
+                       const tokenIt = tokenSignificativiDDT(it.nome);
+                       const comuni = tokenT.filter(tok => tokenIt.indexOf(tok) !== -1);
+                       return (comuni.length >= 2 || tokenT.length === 1) &&
+                           comuni.length >= Math.min(tokenT.length, tokenIt.length) - 1 &&
+                           (nomiStessoProdottoDDT(tokenT, tokenIt) ||
+                            conflittoVarianteDDT(tokenT, tokenIt));
+                   });
+                   if (varianteGiaInLista) return;
+               }
+               // Se prima era in fondo come "non in lista" (codice sul
+               // foglio diverso), ora diventa il prodotto vero e si porta
+               // dietro l'eventuale spunta "preso".
+               let preso = false;
+               let codiceFoglio = t.codiceFoglio || '';
+               Array.from(ddtItems.values()).forEach(it => {
+                   if (it.nonInLista && (it.codice === t.codiceFoglio ||
+                       it.codice === normalizzaCodice(t.prodotto.codice) ||
+                       nomiStessoProdottoDDT(
+                       tokenSignificativiDDT(it.nome), tokenSignificativiDDT(t.prodotto.nome)))) {
+                       preso = preso || it.preso;
+                       if (!codiceFoglio) codiceFoglio = it.codice;
+                       ddtItems.delete(it.key);
+                   }
+               });
+               ddtItems.set(key, {
+                   key: key, prodotto: t.prodotto, nome: t.prodotto.nome,
+                   codice: t.prodotto.codice || '', codiceFoglio: codiceFoglio,
+                   nonInLista: false, preso: preso
+               });
+           });
+           (risultato.nonInLista || []).forEach(n => {
+               const tokenNome = tokenSignificativiDDT(n.nome);
+               const matchProdotto = Array.from(ddtItems.values()).find(it => {
+                   if (it.nonInLista) return false;
+                   if (n.codice === it.codice || n.codice === it.codiceFoglio) return true;
+                   const tokenIt = tokenSignificativiDDT(it.nome);
+                   if (nomiStessoProdottoDDT(tokenNome, tokenIt)) return true;
+                   // Prodotto trovato per solo nome, senza codice foglio:
+                   // questo codice Dobla con nome quasi uguale è il suo.
+                   const comuni = tokenNome.filter(tok => tokenIt.indexOf(tok) !== -1);
+                   return !it.codiceFoglio && comuni.length >= 2 &&
+                       comuni.length >= Math.min(tokenNome.length, tokenIt.length) - 1;
+               });
+               if (matchProdotto) {
+                   if (!matchProdotto.codiceFoglio) matchProdotto.codiceFoglio = n.codice;
+                   return;
+               }
+               const key = 'n:' + n.codice;
+               if (ddtItems.has(key)) return;
+               const stessoNome = Array.from(ddtItems.values()).some(it =>
+                   it.nonInLista && tokenNome.length &&
+                   nomiStessoProdottoDDT(tokenNome, tokenSignificativiDDT(it.nome)));
+               if (stessoNome) return;
+               ddtItems.set(key, {
+                   key: key, prodotto: null, nome: n.nome, codice: n.codice,
+                   codiceFoglio: '', nonInLista: true, preso: false
+               });
+           });
+       }
+
+       function aggiornaBottoniDDT() {
+           const haLista = ddtItems.size > 0;
+           const camera = document.getElementById('ddtBtnCamera');
+           const galleria = document.getElementById('ddtBtnGalleria');
+           if (camera) {
+               camera.textContent = haLista ? '➕ Aggiungi foto DDT' : '📷 Scatta foto DDT';
+               camera.disabled = ddtInLettura;
+           }
+           if (galleria) {
+               galleria.textContent = haLista ? '➕ Aggiungi dalla galleria' : '🖼️ Galleria';
+               galleria.disabled = ddtInLettura;
+           }
+       }
+
+       async function ricominciaDDT() {
+           if (ddtInLettura) return;
+           if (ddtItems.size > 0) {
+               const ok = await conferma('Ricominciare da zero con un nuovo foglio?\nLa lista di prelievo attuale verrà svuotata.');
+               if (!ok) return;
+           }
+           ddtItems.clear();
+           ddtInserimentoKey = null;
+           ddtFotoLette = 0;
+           ddtInteragito = false;
+           document.getElementById('ddtRisultati').innerHTML = '';
+           document.getElementById('ddtPreview').style.display = 'none';
+           ddtStatus('Nuovo foglio: fai la foto delle righe dei prodotti.');
+           aggiornaBottoniDDT();
+           document.getElementById('ddtPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+       }
+       // === Fine unione prelievo ===
+
+       // Foto del foglio a risoluzione alta: le foto grandi si riducono a
+       // gradini (dimezzando), perché ridurle in un colpo solo sul telefono
+       // impasta i caratteri piccoli; quelle piccole si ingrandiscono.
+       // Poi correzione della luce: si stima lo sfondo (la foto molto
+       // sfocata, con ombre e righe grigie del foglio) e si divide per
+       // quello, così il foglio torna bianco uniforme e il testo nero
+       // anche nelle zone in ombra. Contrasto e nitidezza invece
+       // impastavano le righe basse in ombra e le facevano sparire.
+       function preparaFotoDDT(file) {
+           return new Promise((resolve, reject) => {
+               const img = new Image();
+               const url = URL.createObjectURL(file);
+               img.onload = () => {
+                   try {
+                       const lato = Math.max(img.naturalWidth, img.naturalHeight);
+                       let scala = 1;
+                       if (lato > 2800) scala = 2800 / lato;
+                       else if (lato < 1600) scala = Math.min(2.2, 2200 / lato);
+                       const targetW = Math.max(1, Math.round(img.naturalWidth * scala));
+                       const targetH = Math.max(1, Math.round(img.naturalHeight * scala));
+                       let sorgente = img;
+                       let sorgenteW = img.naturalWidth;
+                       let sorgenteH = img.naturalHeight;
+                       while (sorgenteW > targetW * 1.6 || sorgenteH > targetH * 1.6) {
+                           const passo = document.createElement('canvas');
+                           passo.width = Math.max(targetW, Math.ceil(sorgenteW / 2));
+                           passo.height = Math.max(targetH, Math.ceil(sorgenteH / 2));
+                           const pctx = passo.getContext('2d');
+                           pctx.imageSmoothingEnabled = true;
+                           pctx.imageSmoothingQuality = 'high';
+                           pctx.drawImage(sorgente, 0, 0, passo.width, passo.height);
+                           sorgente = passo;
+                           sorgenteW = passo.width;
+                           sorgenteH = passo.height;
+                       }
+                       const canvas = document.createElement('canvas');
+                       canvas.width = targetW;
+                       canvas.height = targetH;
+                       const ctx = canvas.getContext('2d');
+                       ctx.imageSmoothingEnabled = true;
+                       ctx.imageSmoothingQuality = 'high';
+                       ctx.drawImage(sorgente, 0, 0, targetW, targetH);
+                       try {
+                           // Sfondo stimato: foto ridotta a 1/24 e riingrandita
+                           // morbida = ombre e righe grigie senza il testo.
+                           const piccolo = document.createElement('canvas');
+                           piccolo.width = Math.max(1, Math.round(targetW / 24));
+                           piccolo.height = Math.max(1, Math.round(targetH / 24));
+                           const pctx2 = piccolo.getContext('2d');
+                           pctx2.imageSmoothingEnabled = true;
+                           pctx2.imageSmoothingQuality = 'high';
+                           pctx2.drawImage(canvas, 0, 0, piccolo.width, piccolo.height);
+                           const sfondo = document.createElement('canvas');
+                           sfondo.width = targetW;
+                           sfondo.height = targetH;
+                           const sctx = sfondo.getContext('2d');
+                           sctx.imageSmoothingEnabled = true;
+                           sctx.imageSmoothingQuality = 'high';
+                           sctx.drawImage(piccolo, 0, 0, targetW, targetH);
+                           const dati = ctx.getImageData(0, 0, targetW, targetH);
+                           const datiSfondo = sctx.getImageData(0, 0, targetW, targetH).data;
+                           const d = dati.data;
+                           for (let i = 0; i < d.length; i += 4) {
+                               const grigio = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                               const bg = 0.299 * datiSfondo[i] + 0.587 * datiSfondo[i + 1] + 0.114 * datiSfondo[i + 2];
+                               let v = grigio / Math.max(bg, 1) * 255;
+                               v = v < 0 ? 0 : (v > 255 ? 255 : v);
+                               d[i] = d[i + 1] = d[i + 2] = v;
+                           }
+                           ctx.putImageData(dati, 0, 0);
+                           piccolo.width = 0;
+                           sfondo.width = 0;
+                       } catch (e) { /* se la correzione fallisce, si usa la foto com'è */ }
+                       URL.revokeObjectURL(url);
+                       resolve(canvas);
+                   } catch (err) {
+                       URL.revokeObjectURL(url);
+                       reject(err);
+                   }
+               };
+               img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('foto non valida')); };
+               img.src = url;
+           });
+       }
+
+       function ruotaCanvasDDT(canvas, gradi) {
+           if (!gradi) return canvas;
+           const ruotato = document.createElement('canvas');
+           ruotato.width = canvas.height;
+           ruotato.height = canvas.width;
+           const ctx = ruotato.getContext('2d');
+           ctx.translate(ruotato.width / 2, ruotato.height / 2);
+           ctx.rotate(gradi * Math.PI / 180);
+           ctx.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+           return ruotato;
+       }
+
+       // Due strisce orizzontali sovrapposte (metà sopra e metà sotto con
+       // il centro in comune): il testo piccolo, letto a blocchi, si
+       // riconosce meglio che nella pagina intera, e nessuna riga cade
+       // solo sul taglio.
+       function strisceDDT(canvas) {
+           const targetW = canvas.width >= 1800 ? Math.min(2200, canvas.width) : 1800;
+           return [[0, 0.58], [0.42, 1]].map(([da, a]) => {
+               const sy = Math.floor(canvas.height * da);
+               const sh = Math.ceil(canvas.height * (a - da));
+               const striscia = document.createElement('canvas');
+               striscia.width = targetW;
+               striscia.height = Math.max(1, Math.round(sh * targetW / canvas.width));
+               const ctx = striscia.getContext('2d');
+               ctx.imageSmoothingEnabled = true;
+               ctx.imageSmoothingQuality = 'high';
+               ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, striscia.width, striscia.height);
+               return striscia;
+           });
+       }
+
+       // Avanzamento lettura: con rotazioni e strisce ci vuole qualche
+       // secondo in più, quindi si dice sempre a che punto si è e quanti
+       // prodotti sono stati trovati finora.
+       let ddtPassaggio = 0;
+       const DDT_PASSAGGI = 6; // 3 rotazioni x 2 strisce
+       let ddtUltimoPercento = -1;
+       function statoLetturaDDT(percento) {
+           const trovati = ddtItems.size;
+           ddtStatus('⏳ Sto leggendo il foglio… passaggio ' + ddtPassaggio + ' di ' + DDT_PASSAGGI +
+               (percento != null ? ' (' + percento + '%)' : '') +
+               ' · trovati finora ' + trovati + (trovati === 1 ? ' prodotto' : ' prodotti') +
+               '. Ci vuole qualche secondo: non chiudere l\'app.');
+       }
+       function loggerDDT(m) {
+           if (!m) return;
+           if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+               const p = Math.round(m.progress * 100);
+               if (p !== ddtUltimoPercento && p % 10 === 0) {
+                   ddtUltimoPercento = p;
+                   statoLetturaDDT(p);
+               }
+           }
+       }
+
+       // Un solo motore di lettura per tutti i passaggi, con segmentazione
+       // da foglio pieno di righe (PSM 6) e lingue italiano + inglese.
+       async function creaWorkerDDT() {
+           await caricaTesseract();
+           if (typeof Tesseract.createWorker !== 'function') return null;
+           const opzioni = { langPath: 'https://tessdata.projectnaptha.com/4.0.0_fast', logger: loggerDDT };
+           let worker;
+           try {
+               worker = await Tesseract.createWorker('ita+eng', undefined, opzioni);
+           } catch (e) {
+               worker = await Tesseract.createWorker('eng', undefined, opzioni);
+           }
+           try {
+               await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+           } catch (e) { /* si legge comunque con le impostazioni di base */ }
+           return worker;
+       }
+
+       async function leggiTestoDDT(worker, canvas) {
+           if (worker) {
+               const r = await worker.recognize(canvas);
+               return (r.data && r.data.text) || '';
+           }
+           try {
+               const r = await Tesseract.recognize(canvas, 'ita+eng', { langPath: 'https://tessdata.projectnaptha.com/4.0.0_fast' });
+               return (r.data && r.data.text) || '';
+           } catch (err) {
+               const r = await Tesseract.recognize(canvas, 'eng');
+               return (r.data && r.data.text) || '';
+           }
+       }
+
+       async function ddtFotoScelta(e) {
+           const file = (e.target.files || [])[0];
+           e.target.value = '';
+           if (!file || ddtInLettura) return;
+           if (prodotti.length === 0) {
+               ddtStatus('La lista prodotti è vuota: prima importa il CSV dal menù, così posso incrociare i codici del foglio con le posizioni.', 'warn');
+               return;
+           }
+           ddtInLettura = true;
+           aggiornaBottoniDDT();
+           if (ddtItems.size > 0) renderPrelievo();
+           else document.getElementById('ddtRisultati').innerHTML = '';
+           const totalePrima = ddtItems.size;
+           const fotoPrima = ddtFotoLette;
+           let worker = null;
+           try {
+               const canvas = await preparaFotoDDT(file);
+               const prev = document.getElementById('ddtPreview');
+               prev.src = canvas.toDataURL('image/jpeg', 0.8);
+               prev.style.display = 'block';
+               ddtPassaggio = 0;
+               ddtStatus('⏳ Preparo la lettura del foglio… (la prima volta serve internet)');
+               worker = await creaWorkerDDT();
+               // Tutte le rotazioni, senza fermarsi alla prima che trova
+               // qualcosa: il foglio può essere fotografato di lato e una
+               // rotazione può leggere righe che l'altra perde. I
+               // risultati si uniscono nella stessa lista di prelievo.
+               const testi = [];
+               const rotazioni = [0, 90, 270];
+               for (const gradi of rotazioni) {
+                   const ruotato = ruotaCanvasDDT(canvas, gradi);
+                   const strisce = strisceDDT(ruotato);
+                   for (const striscia of strisce) {
+                       ddtPassaggio++;
+                       ddtUltimoPercento = -1;
+                       statoLetturaDDT();
+                       try {
+                           const testo = await leggiTestoDDT(worker, striscia);
+                           testi.push(testo);
+                           unisciRisultatoDDT(trovaProdottiNelDDT(testo));
+                           if (ddtItems.size > 0) renderPrelievo();
+                       } catch (errPassaggio) { /* si continua con gli altri passaggi */ }
+                       striscia.width = 0;
+                       statoLetturaDDT();
+                   }
+                   if (ruotato !== canvas) ruotato.width = 0;
+               }
+               if (!testi.length) throw new Error('lettura non riuscita');
+               // Anche i testi uniti: un nome spezzato tra una striscia e
+               // l'altra può ritrovarsi solo mettendoli insieme.
+               unisciRisultatoDDT(trovaProdottiNelDDT(testi.join('\n')));
+               ddtFotoLette++;
+               const totale = ddtItems.size;
+               if (totale === 0) {
+                   renderPrelievo();
+                   ddtStatus('Non ho trovato prodotti Dobla in questa foto, nemmeno fuori lista. Prova più da vicino: inquadra solo le righe dei prodotti, foglio dritto e che riempia lo schermo.', 'warn');
+               } else if (totale === totalePrima && fotoPrima > 0) {
+                   renderPrelievo();
+                   ddtStatus('In questa foto non ho trovato nuovi prodotti Dobla: la lista di prelievo resta quella di prima (' +
+                       totale + (totale === 1 ? ' prodotto' : ' prodotti') + '), con le spunte come le hai lasciate.', 'warn');
+               } else {
+                   renderPrelievo();
+                   ddtStatus('✅ Lettura finita: ' + totale +
+                       (totale === 1 ? ' prodotto Dobla' : ' prodotti Dobla') +
+                       ' nella lista di prelievo' +
+                       (fotoPrima > 0 ? ' (' + (totale - totalePrima) + ' nuovi da questa foto)' : '') +
+                       '. Tocca ogni prodotto quando lo hai preso; con «Aggiungi foto» puoi unire un\'altra foto dello stesso foglio.');
+               }
+               if (!ddtInteragito) {
+                   document.getElementById('ddtRisultati').scrollIntoView({ behavior: 'smooth', block: 'start' });
+               }
+           } catch (err) {
+               if (ddtItems.size > 0) renderPrelievo();
+               ddtStatus('Lettura non riuscita (la prima volta serve internet). Riprova più da vicino: inquadra solo le righe dei prodotti, foglio dritto, ben illuminato e che riempia lo schermo.' +
+                   (ddtItems.size > 0 ? ' La lista di prelievo di prima è rimasta com\'era.' : ''), 'err');
+           } finally {
+               if (worker) { try { await worker.terminate(); } catch (e) { /* già chiuso */ } }
+               ddtInLettura = false;
+               aggiornaBottoniDDT();
+               if (ddtItems.size > 0) renderPrelievo();
+           }
+       }
+
+       function confrontoPosizioneDDT(a, b) {
+           const na = parseFloat(a), nb = parseFloat(b);
+           const aNum = a !== '' && a != null && !isNaN(na) && String(na) === String(a).trim();
+           const bNum = b !== '' && b != null && !isNaN(nb) && String(nb) === String(b).trim();
+           if (aNum && bNum) return na - nb;
+           if (aNum) return -1;
+           if (bNum) return 1;
+           return String(a || '').localeCompare(String(b || ''), 'it', { numeric: true });
+       }
+
+       function testoConteggioDDT() {
+           const totale = ddtItems.size;
+           const presi = Array.from(ddtItems.values()).filter(it => it.preso).length;
+           return '📋 ' + totale + (totale === 1 ? ' prodotto Dobla' : ' prodotti Dobla') +
+               ' nel foglio · Presi ' + presi + ' di ' + totale;
+       }
+
+       // Scheda in colonna: spunta a sinistra, poi nome in orizzontale a
+       // tutta larghezza, codice sotto il nome, posizione grande sotto.
+       function htmlCardPrelievo(item) {
+           const p = item.prodotto;
+           const scaffale = p ? p.scaffale : '';
+           const ripiano = p ? p.ripiano : '';
+           const haPosizione = !!(scaffale || ripiano);
+           const nota = item.nonInLista ? 'Nel foglio ma non in lista' : 'Senza posizione in lista';
+           const pos = haPosizione
+               ? `<span class="prelievo-pos" style="display:block;"><span>Posizione</span>Scaffale ${escapeHtml(scaffale || '-')} · Ripiano ${escapeHtml(ripiano || '-')}</span>`
+               : `<span class="prelievo-pos manca" style="display:block;">⚠️ ${escapeHtml(nota)}</span>`;
+           const codiceFoglio = (item.codiceFoglio && item.codiceFoglio !== item.codice)
+               ? ` · sul foglio ${escapeHtml(item.codiceFoglio)}` : '';
+           let html = `<button type="button" class="prelievo-card${haPosizione ? '' : ' senza-posizione'}${item.preso ? ' preso' : ''}" aria-pressed="${item.preso ? 'true' : 'false'}" onclick="togglePresoDDT(this, '${item.key}')">` +
+               `<span class="prelievo-spunta">${item.preso ? '☑' : '☐'}</span>` +
+               `<span class="prelievo-info">` +
+               `<span class="prelievo-nome" style="display:block;">${escapeHtml(item.nome)}</span>` +
+               `<span class="prelievo-codice" style="display:block;">Codice ${escapeHtml(item.codice || '-')}${codiceFoglio}</span>` +
+               pos +
+               `</span></button>`;
+           // Nel foglio ma non in lista: si può inserire subito, con nome
+           // e codice già compilati e scaffale/ripiano a tasti, senza
+           // uscire dalla lista di prelievo.
+           if (item.nonInLista && !ddtInLettura) {
+               if (ddtInserimentoKey === item.key) {
+                   html += '<div class="ddt-inserisci-box" id="ddtInserisciBox">' +
+                       '<div class="foto-label">Inserisci in lista</div>' +
+                       `<input type="text" id="ddtInsNome" value="${escapeHtml(item.nome)}" placeholder="Nome articolo">` +
+                       `<input type="text" id="ddtInsCodice" value="${escapeHtml(item.codice || '')}" placeholder="Codice" inputmode="numeric">` +
+                       '<div class="foto-label">Scaffale</div>' +
+                       `<div class="pick-row" data-target="ddtInsScaffale">${htmlTastiPosizione(SCAFFALI, '')}</div>` +
+                       '<input type="text" id="ddtInsScaffale" placeholder="Scaffale diverso? Scrivilo qui" oninput="sincronizzaTasti(this)" style="margin-top:8px;">' +
+                       '<div class="foto-label">Ripiano</div>' +
+                       `<div class="pick-row" data-target="ddtInsRipiano">${htmlTastiPosizione(RIPIANI, '')}</div>` +
+                       '<input type="text" id="ddtInsRipiano" placeholder="Ripiano diverso? Scrivilo qui (es. alto)" oninput="sincronizzaTasti(this)" style="margin-top:8px;">' +
+                       '<p class="pos-hint">Tocca un tasto per scegliere; toccalo di nuovo per lasciare vuoto.</p>' +
+                       '<div style="display:flex; gap:10px; margin-top:12px;">' +
+                       `<button type="button" class="btn btn-success btn-big" style="min-width:0;" onclick="salvaNuovoDaDDT('${item.key}')">💾 Salva in lista</button>` +
+                       '<button type="button" class="btn btn-outline btn-big" style="min-width:0;" onclick="annullaInserimentoDDT()">Annulla</button>' +
+                       '</div></div>';
+               } else {
+                   html += `<button type="button" class="btn btn-outline ddt-inserisci-btn" onclick="apriInserimentoDDT('${item.key}')">➕ Inserisci in lista (nome e codice già pronti)</button>`;
+               }
+           }
+           return html;
+       }
+
+       function apriInserimentoDDT(key) {
+           ddtInserimentoKey = key;
+           ddtInteragito = true;
+           renderPrelievo();
+           const box = document.getElementById('ddtInserisciBox');
+           if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+       }
+
+       function annullaInserimentoDDT() {
+           ddtInserimentoKey = null;
+           renderPrelievo();
+       }
+
+       // Salva il prodotto "nel foglio ma non in lista" nella lista vera
+       // (niente doppioni: se nel frattempo risulta già presente, aggiorna
+       // quello) e la scheda di prelievo diventa il prodotto con posizione.
+       async function salvaNuovoDaDDT(key) {
+           const item = ddtItems.get(key);
+           if (!item || !item.nonInLista) return;
+           const dati = {
+               nome: document.getElementById('ddtInsNome').value.trim().toUpperCase(),
+               codice: document.getElementById('ddtInsCodice').value.trim(),
+               scaffale: document.getElementById('ddtInsScaffale').value.trim(),
+               ripiano: document.getElementById('ddtInsRipiano').value.trim()
+           };
+           if (!dati.nome) {
+               await avviso('Il nome articolo è vuoto: scrivilo, poi tocca Salva in lista.');
+               return;
+           }
+           let prodotto = trovaEsistente(dati.nome, dati.codice);
+           if (prodotto) {
+               const ok = await conferma(`"${prodotto.nome}" è già in lista (${descrizionePosizione(prodotto)}).\n\nOK = aggiorna il prodotto esistente: ${dettaglioAggiornamento(prodotto, dati, false)}, senza crearne uno doppio\nAnnulla = non salvare`);
+               if (!ok) return;
+               aggiornaEsistente(prodotto, dati, false);
+           } else {
+               prodotto = {
+                   id: Date.now(), nome: dati.nome, codice: dati.codice,
+                   scaffale: dati.scaffale, ripiano: dati.ripiano, manuale: true
+               };
+               prodotti.push(prodotto);
+           }
+           try {
+               salvaStorage();
+           } catch (err) {
+               await avviso('Salvataggio non riuscito: ' + (err && err.message ? err.message : err));
+               return;
+           }
+           renderProducts(searchInput.value);
+           item.prodotto = prodotto;
+           item.nome = prodotto.nome;
+           item.codice = prodotto.codice || '';
+           item.nonInLista = false;
+           ddtInserimentoKey = null;
+           renderPrelievo();
+           ddtStatus(`✅ "${prodotto.nome}" inserito in lista (${descrizionePosizione(prodotto)}). La lista di prelievo è rimasta com'era, con le spunte.`);
+       }
+
+       function renderPrelievo() {
+           const box = document.getElementById('ddtRisultati');
+           const items = Array.from(ddtItems.values());
+           aggiornaBottoniDDT();
+           if (!items.length) {
+               box.innerHTML = '<div class="prelievo-vuoto">Non ho trovato prodotti Dobla in questo foglio, nemmeno fuori lista.<br>' +
+                   'Rifai la foto più da vicino: inquadra solo le righe dei prodotti, foglio dritto e che riempia lo schermo, con più luce e senza ombre.</div>' +
+                   '<div class="ddt-azioni">' +
+                   '<button type="button" class="btn btn-big" onclick="document.getElementById(\'ddtCamera\').click()">📷 Rifai la foto</button>' +
+                   '<button type="button" class="btn btn-outline btn-big" onclick="document.getElementById(\'ddtGalleria\').click()">🖼️ Galleria</button></div>';
+               return;
+           }
+           const conPosizione = items.filter(it => it.prodotto && (it.prodotto.scaffale || it.prodotto.ripiano))
+               .sort((a, b) =>
+                   confrontoPosizioneDDT(a.prodotto.scaffale, b.prodotto.scaffale) ||
+                   confrontoPosizioneDDT(a.prodotto.ripiano, b.prodotto.ripiano) ||
+                   a.nome.localeCompare(b.nome, 'it', { numeric: true, sensitivity: 'base' }));
+           const senzaPosizione = items.filter(it => !(it.prodotto && (it.prodotto.scaffale || it.prodotto.ripiano)))
+               .sort((a, b) => a.nome.localeCompare(b.nome, 'it', { numeric: true, sensitivity: 'base' }));
+
+           let html = `<div class="prelievo-conteggio" id="ddtConteggio">${testoConteggioDDT()}</div>`;
+           if (conPosizione.length) {
+               html += '<div class="prelievo-sezione">In ordine di scaffale — tocca quando lo hai preso</div>';
+               html += conPosizione.map(htmlCardPrelievo).join('');
+           }
+           if (senzaPosizione.length) {
+               html += '<div class="prelievo-sezione warn">⚠️ Da cercare a mano (senza posizione o non in lista)</div>';
+               html += senzaPosizione.map(htmlCardPrelievo).join('');
+           }
+           const disabilitato = ddtInLettura ? ' disabled' : '';
+           html += '<div class="ddt-azioni">' +
+               `<button type="button" class="btn btn-big"${disabilitato} onclick="document.getElementById('ddtCamera').click()">➕ Aggiungi foto (stesso foglio)</button>` +
+               `<button type="button" class="btn btn-outline btn-big"${disabilitato} onclick="document.getElementById('ddtGalleria').click()">➕ Galleria</button></div>` +
+               '<p style="font-size:0.82rem; margin-top:8px;">Altra foto dello stesso foglio, anche ravvicinata su metà foglio: i prodotti si uniscono a questa lista, senza doppioni e senza perdere i presi.</p>' +
+               `<button type="button" class="btn btn-outline btn-big" style="width:100%; margin-top:12px; color:var(--warn-text);"${disabilitato} onclick="ricominciaDDT()">🧹 Nuovo foglio (ricomincia da zero)</button>`;
+           box.innerHTML = html;
+       }
+
+       function togglePresoDDT(card, key) {
+           const item = ddtItems.get(key);
+           if (!item) return;
+           item.preso = !item.preso;
+           ddtInteragito = true;
+           card.classList.toggle('preso', item.preso);
+           card.setAttribute('aria-pressed', item.preso ? 'true' : 'false');
+           card.querySelector('.prelievo-spunta').textContent = item.preso ? '☑' : '☐';
+           const conteggio = document.getElementById('ddtConteggio');
+           if (conteggio) conteggio.textContent = testoConteggioDDT();
+       }
+
+       // ===== Schermata PIN a 4 cifre (serratura leggera) =====
+       // Il PIN è già impostato nell'app: si inserisce una volta sola
+       // per telefono, poi il telefono resta ricordato e l'app si apre
+       // senza chiedere niente. Qui dentro sta solo l'hash del PIN,
+       // mai il PIN in chiaro.
+       const PIN_HASH_PREIMPOSTATO = '1c21e25a476e690d503f0a7e8724';
+       const PIN_RICORDATO_KEY = 'trovaproduzioni_pin_ricordato';
+       const PIN_TENTATIVI_KEY = 'trovaproduzioni_pin_tentativi';
+       const PIN_MAX_TENTATIVI = 5;
+       const PIN_ATTESA_MS = 30000;
+
+       let pinModo = null;        // sblocca
+       let pinBuffer = '';
+       let pinAttesaTimer = null;
+
+       function pinLeggi(chiave) {
+           try { return localStorage.getItem(chiave); } catch (e) { return null; }
+       }
+       function pinScrivi(chiave, valore) {
+           try { localStorage.setItem(chiave, valore); return true; } catch (e) { return false; }
+       }
+       function pinRimuovi(chiave) {
+           try { localStorage.removeItem(chiave); } catch (e) { /* niente da fare */ }
+       }
+
+       // Hash del PIN (cyrb53 con sale dell'app, due semi).
+       function cyrb53(str, seed) {
+           let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+           for (let i = 0, ch; i < str.length; i++) {
+               ch = str.charCodeAt(i);
+               h1 = Math.imul(h1 ^ ch, 2654435761);
+               h2 = Math.imul(h2 ^ ch, 1597334677);
+           }
+           h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+           h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+           return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+       }
+       function hashPin(pin) {
+           const s = 'TrovaProdotto-PIN-v1|' + pin;
+           return cyrb53(s, 0).toString(16).padStart(14, '0') +
+                  cyrb53(s, 0x9e3779b9).toString(16).padStart(14, '0');
+       }
+
+       function pinTentativiLeggi() {
+           try {
+               const t = JSON.parse(pinLeggi(PIN_TENTATIVI_KEY) || 'null');
+               if (t && typeof t.count === 'number') return t;
+           } catch (e) { /* riparte da zero */ }
+           return { count: 0, until: 0 };
+       }
+       function pinTentativiScrivi(t) { pinScrivi(PIN_TENTATIVI_KEY, JSON.stringify(t)); }
+
+       function pinAggiornaPallini() {
+           document.querySelectorAll('#pinPallini .pin-pallino').forEach((p, i) => {
+               p.classList.toggle('pieno', i < pinBuffer.length);
+           });
+       }
+       function pinErrore(testo) {
+           document.getElementById('pinErrore').textContent = testo || '';
+       }
+       function pinScuoti() {
+           const pallini = document.getElementById('pinPallini');
+           pallini.classList.remove('scuoti');
+           void pallini.offsetWidth; // riavvia l'animazione
+           pallini.classList.add('scuoti');
+       }
+       function pinTastierinoAttivo(attivo) {
+           document.querySelectorAll('#pinTastierino .pin-tasto').forEach(b => { b.disabled = !attivo; });
+       }
+
+       // Mostra la schermata di sblocco PIN.
+       function mostraPin(modo, titolo, sottotitolo, icona) {
+           pinModo = modo;
+           pinBuffer = '';
+           document.getElementById('pinIcona').textContent = icona || '🔒';
+           document.getElementById('pinTitolo').textContent = titolo;
+           document.getElementById('pinSottotitolo').textContent = sottotitolo;
+           pinErrore('');
+           pinAggiornaPallini();
+           pinTastierinoAttivo(true);
+           document.getElementById('pinOverlay').classList.add('active');
+           if (modo === 'sblocca') pinControllaAttesa();
+       }
+
+       function chiudiPin() {
+           pinModo = null;
+           pinBuffer = '';
+           if (pinAttesaTimer) { clearInterval(pinAttesaTimer); pinAttesaTimer = null; }
+           document.getElementById('pinOverlay').classList.remove('active');
+       }
+
+       // Dopo 5 PIN sbagliati: tastierino fermo per 30 secondi, con conto
+       // alla rovescia. Vale anche se chiudi e riapri l'app.
+       function pinControllaAttesa() {
+           const t = pinTentativiLeggi();
+           const restaMs = (t.until || 0) - Date.now();
+           if (restaMs <= 0) return;
+           pinTastierinoAttivo(false);
+           const aggiorna = () => {
+               const secondi = Math.ceil(((pinTentativiLeggi().until || 0) - Date.now()) / 1000);
+               if (secondi <= 0) {
+                   clearInterval(pinAttesaTimer);
+                   pinAttesaTimer = null;
+                   pinTentativiScrivi({ count: 0, until: 0 });
+                   pinTastierinoAttivo(true);
+                   pinErrore('');
+               } else {
+                   pinErrore(`Troppi PIN sbagliati. Riprova tra ${secondi} secondi.`);
+               }
+           };
+           aggiorna();
+           if (pinAttesaTimer) clearInterval(pinAttesaTimer);
+           pinAttesaTimer = setInterval(aggiorna, 500);
+       }
+
+       function pinTasto(cifra) {
+           if (!pinModo || pinBuffer.length >= 4) return;
+           if (pinModo === 'sblocca' && (pinTentativiLeggi().until || 0) > Date.now()) return;
+           pinBuffer += cifra;
+           pinAggiornaPallini();
+           if (pinBuffer.length === 4) {
+               const inserito = pinBuffer;
+               // Piccola pausa così si vede anche il quarto pallino pieno.
+               setTimeout(() => pinCompleto(inserito), 160);
+           }
+       }
+       function pinCancella() {
+           if (!pinModo) return;
+           pinBuffer = pinBuffer.slice(0, -1);
+           pinAggiornaPallini();
+       }
+       function pinAzzera() {
+           if (!pinModo) return;
+           pinBuffer = '';
+           pinAggiornaPallini();
+       }
+
+       // Tastiera vera (computer): cifre e Backspace.
+       document.addEventListener('keydown', (e) => {
+           if (!pinModo) return;
+           if (/^[0-9]$/.test(e.key)) pinTasto(e.key);
+           else if (e.key === 'Backspace') { e.preventDefault(); pinCancella(); }
+       });
+
+       function pinCompleto(inserito) {
+           if (pinModo !== 'sblocca') return;
+           if (hashPin(inserito) === PIN_HASH_PREIMPOSTATO) {
+               pinScrivi(PIN_RICORDATO_KEY, PIN_HASH_PREIMPOSTATO);
+               pinRimuovi(PIN_TENTATIVI_KEY);
+               chiudiPin();
+               return;
+           }
+           const t = pinTentativiLeggi();
+           t.count = (t.count || 0) + 1;
+           pinBuffer = '';
+           pinAggiornaPallini();
+           pinScuoti();
+           if (t.count >= PIN_MAX_TENTATIVI) {
+               t.until = Date.now() + PIN_ATTESA_MS;
+               pinTentativiScrivi(t);
+               pinControllaAttesa();
+           } else {
+               pinTentativiScrivi(t);
+               const rimasti = PIN_MAX_TENTATIVI - t.count;
+               pinErrore(`PIN sbagliato. Riprova.${rimasti <= 2 ? ` Tentativi rimasti: ${rimasti}, poi dovrai aspettare 30 secondi.` : ''}`);
+           }
+       }
+
+       // --- Voce del menù ---
+       function bloccaOra() {
+           pinRimuovi(PIN_RICORDATO_KEY);
+           mostraPin('sblocca', 'Inserisci il PIN',
+               'App bloccata. Con il PIN giusto questo telefono torna ricordato.', '🔒');
+       }
+
+       // Avvio: telefono non ricordato -> sblocco; ricordato -> si entra
+       // subito (la schermata è già stata nascosta dallo scriptino in cima).
+       function avviaPin() {
+           if (pinLeggi(PIN_RICORDATO_KEY) !== PIN_HASH_PREIMPOSTATO) {
+               mostraPin('sblocca', 'Inserisci il PIN',
+                   'Inserisci il PIN una volta sola su questo telefono: poi l\'app se lo ricorda e non te lo chiede più.', '🔒');
+           }
+       }
+
+       costruisciPulsantiFoto();
+       costruisciTastiManuali();
 
        searchInput.addEventListener('input', (e) => renderProducts(e.target.value));
        renderProducts();
+       avviaPin();
    </script>
 </body>
 </html>
